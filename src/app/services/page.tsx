@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND, NPR_PACKAGES, PACKAGE_ADDONS, buildWhatsAppUrl } from "@/data/webaagan";
-import { ServicesBento } from "@/components/ServicesBento";
 
 export const metadata: Metadata = {
   title: "Services & NPR Pricing",
@@ -20,38 +19,15 @@ export default function ServicesPage() {
                 Services &amp; <em>Pricing.</em>
               </h1>
               <p className="page-lead">
-                Mobile-first websites with transparent NPR pricing.
+                Transparent NPR packages — international projects quoted in USD.
               </p>
             </div>
-            <a className="btn btn-primary" href="#packages">
-              <span>View Packages</span>
-              <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <ServicesBento />
         </div>
       </section>
 
       <section className="section section-cream-alt" id="packages">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <span className="kicker">Transparent Nepali Packages</span>
-              <h2>
-                Clear NPR scope, <em>no hidden fees.</em>
-              </h2>
-            </div>
-            <span className="cw-sub">International projects quoted in USD</span>
-          </div>
-
           <div className="packages-grid">
             {NPR_PACKAGES.map((pkg) => (
               <article

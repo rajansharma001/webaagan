@@ -16,7 +16,7 @@ const SERVICE_CARDS = [
     desc: "Complete websites for businesses in Banke, Bardiya, Surkhet, across Nepal & worldwide — with domain, hosting & custom Linktree.",
     points: [
       "Domain, fast hosting & mobile-first layout",
-      "EN / नेपाली bilingual & custom Link-in-Bio",
+      "Google Search Console, SEO & custom Link-in-Bio",
       "Direct 1-tap WhatsApp & call buttons",
     ],
     cta: "Start Website",
