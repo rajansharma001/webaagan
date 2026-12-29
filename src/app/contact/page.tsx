@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ContactShell } from "@/components/ContactShell";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
@@ -21,19 +20,13 @@ export default async function ContactPage({
     <>
       <section className="page-hero">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Contact</span>
-          </nav>
           <div className="page-hero-row">
             <div>
-              <span className="kicker">Get In Touch</span>
               <h1>
-                Let&rsquo;s talk about <em>your website.</em>
+                Get in <em>touch.</em>
               </h1>
               <p className="page-lead">
-                Call, message on WhatsApp, or send a quick quote request below. Based in Kohalpur, Banke, serving clients across Nepal.
+                Call, WhatsApp, or request a free quote below.
               </p>
             </div>
           </div>

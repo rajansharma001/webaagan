@@ -15,24 +15,18 @@ export default function ServicesPage() {
     <>
       <section className="page-hero">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Services &amp; Pricing</span>
-          </nav>
           <div className="page-hero-row">
             <div>
-              <span className="kicker">Our Services &amp; Transparent NPR Pricing</span>
               <h1>
-                Websites built to <em>bring inquiries.</em>
+                Services &amp; <em>Pricing.</em>
               </h1>
               <p className="page-lead">
-                Every website is mobile-first, fast on Nepali 4G networks, and priced clearly in NPR — with Google Maps, WhatsApp booking, and local Kohalpur support included.
+                Mobile-first websites with transparent NPR pricing.
               </p>
             </div>
-            <a className="btn btn-primary btn-lg" href="#estimator">
-              <span>Estimate Your Cost</span>
-              <svg className="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <a className="btn btn-primary" href="#estimator">
+              <span>Estimate Cost</span>
+              <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
               </svg>

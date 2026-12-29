@@ -103,7 +103,7 @@ export function ContactShell({
             </span>
             <div>
               <span className="nr-label">Phone &amp; WhatsApp</span>
-              <strong>{BRAND.phoneDisplay}</strong>
+              <strong className="notranslate">{BRAND.phoneDisplay}</strong>
             </div>
           </a>
 
@@ -117,7 +117,7 @@ export function ContactShell({
             <div className="nr-grow">
               <span className="nr-label">Email</span>
               <div className="email-inline">
-                <a href={`mailto:${BRAND.email}`}>
+                <a href={`mailto:${BRAND.email}`} className="notranslate">
                   <strong>{BRAND.email}</strong>
                 </a>
                 <button className="copy-btn-light" type="button" onClick={handleCopyEmail}>

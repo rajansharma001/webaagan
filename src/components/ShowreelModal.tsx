@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import { BRAND, buildWhatsAppUrl } from "@/data/webaagan";
-import { COPY, useLanguage } from "./LanguageContext";
+import { COPY } from "./LanguageContext";
 import { trackEvent } from "./AnalyticsScripts";
 
 interface ShowreelModalProps {
@@ -11,8 +11,7 @@ interface ShowreelModalProps {
 }
 
 export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
-  const { lang } = useLanguage();
-  const t = COPY[lang];
+  const t = COPY.en;
 
   useEffect(() => {
     if (!open) return;

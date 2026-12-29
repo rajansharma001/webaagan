@@ -53,7 +53,7 @@ export function SiteFooter() {
     <footer className="wa-footer wa-footer-minimal">
       <div className="container wf-minimal-inner">
         <div className="wf-minimal-brand">
-          <Link className="wf-logo-lockup" href="/">
+          <Link className="wf-logo-lockup notranslate" href="/">
             <span className="wf-logo-tile">
               <img src="/assets/logo-icon.png" alt="WebAagan logo" />
             </span>

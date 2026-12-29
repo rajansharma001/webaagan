@@ -36,29 +36,16 @@ export default async function ProjectDetailPage({
     <>
       <section className="page-hero">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/projects">Projects</Link>
-            <span aria-hidden="true">/</span>
-            <span>{proj.title}</span>
-          </nav>
-
           <div className="sp-header">
             <div>
-              <div className="sp-badges">
-                <span className="status-badge badge-done">{proj.statusLabel}</span>
-                <span className="sp-meta-chip">{proj.location}</span>
-                <span className="sp-meta-chip">{proj.category}</span>
-              </div>
               <h1>{proj.title}</h1>
-              <p className="page-lead">{proj.summary}</p>
+              <p className="page-lead">{proj.url} &middot; {proj.location}</p>
             </div>
 
             <div className="sp-head-actions">
               {proj.liveUrl && (
                 <a
-                  className="btn btn-primary btn-lg"
+                  className="btn btn-primary"
                   href={proj.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -67,9 +54,9 @@ export default async function ProjectDetailPage({
                 </a>
               )}
               <a
-                className="btn btn-emerald btn-lg"
+                className="btn btn-emerald"
                 href={buildWhatsAppUrl(
-                  `Namaste WebAagan! I viewed the ${proj.title} case study and would like something similar for my business.`
+                  `Namaste WebAagan! I viewed ${proj.title} and would like something similar for my business.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

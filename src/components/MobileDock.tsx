@@ -4,13 +4,12 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BRAND, buildWhatsAppUrl } from "@/data/webaagan";
-import { COPY, useLanguage } from "./LanguageContext";
+import { COPY } from "./LanguageContext";
 import { trackEvent } from "./AnalyticsScripts";
 
 export function MobileDock() {
   const pathname = usePathname();
-  const { lang } = useLanguage();
-  const t = COPY[lang];
+  const t = COPY.en;
 
   return (
     <div className="mobile-dock-shell" aria-label="Quick mobile actions">

@@ -11,14 +11,13 @@ import {
 import { ServicesBento } from "./ServicesBento";
 import { ContactShell } from "./ContactShell";
 import { ShowreelModal } from "./ShowreelModal";
-import { COPY, useLanguage } from "./LanguageContext";
+import { COPY } from "./LanguageContext";
 import { trackEvent } from "./AnalyticsScripts";
 
 const DECK_PROJECTS = PROJECTS.slice(0, 4);
 
 export function HomeInteractive() {
-  const { lang } = useLanguage();
-  const t = COPY[lang];
+  const t = COPY.en;
 
   const [deckIdx, setDeckIdx] = useState(0);
   const [focusKey, setFocusKey] = useState(CLIENT_FOCUS_TABS[0].key);
@@ -46,14 +45,12 @@ export function HomeInteractive() {
   return (
     <>
       {/* =========================================================
-          1. REDESIGNED MOBILE-FIRST HERO + ARCHITECTURAL METRIC BAR
+          1. CLEAN MOBILE-FIRST HERO + METRIC BAR + LIVE SLIDES
           ========================================================= */}
       <section className="hero">
         <div className="container">
           <div className="hero-grid">
-            <div className="hero-copy" data-animate="up">
-              <span className="hero-eyebrow">{t.heroEyebrow}</span>
-
+            <div className="hero-copy">
               <h1>
                 {t.heroTitle1} <em>{t.heroTitleEm}</em>
               </h1>
@@ -83,7 +80,6 @@ export function HomeInteractive() {
                 </button>
               </div>
 
-              {/* Redesigned 3-Column Architectural Metric Strip */}
               <div className="hero-metrics-bar" aria-label="Core studio guarantees">
                 <div className="hm-item">
                   <span className="hm-icon" aria-hidden="true">
@@ -126,7 +122,7 @@ export function HomeInteractive() {
             </div>
 
             {/* Clean Real-Screenshot Showcase Deck */}
-            <div className="hero-deck" data-animate="up" data-delay="1" aria-label="Interactive WebAagan showcase">
+            <div className="hero-deck" aria-label="Interactive WebAagan showcase">
               <div className="deck-frame">
                 <div className="deck-chrome">
                   <div className="chrome-dots" aria-hidden="true">
@@ -134,7 +130,7 @@ export function HomeInteractive() {
                     <span />
                     <span />
                   </div>
-                  <span className="chrome-url">{currentDeck.url}</span>
+                  <span className="chrome-url notranslate">{currentDeck.url}</span>
                 </div>
 
                 <div className="deck-viewport">
@@ -150,7 +146,7 @@ export function HomeInteractive() {
                   <div className="deck-caption">
                     <div className="deck-caption-left">
                       <strong>{currentDeck.title}</strong>
-                      <span>{currentDeck.url}</span>
+                      <span className="notranslate">{currentDeck.url}</span>
                     </div>
                     <button
                       className="deck-open-btn"
@@ -188,11 +184,50 @@ export function HomeInteractive() {
       </section>
 
       {/* =========================================================
-          2. CLEAN 5-PROJECT PORTFOLIO GRID (IMAGE + CLIENT NAME + LINK)
+          2. SERVICES & TRANSPARENT NPR PRICING (SEPARATES HERO & PROJECTS)
           ========================================================= */}
-      <section className="section section-cream-alt" id="projects">
+      <section className="section section-cream-alt" id="services">
         <div className="container">
-          <div className="section-head" data-animate="up">
+          <div className="section-head">
+            <div>
+              <span className="kicker">{t.kServices}</span>
+              <h2>
+                {t.svcHeading1} <em>{t.svcHeadingEm}</em>
+              </h2>
+            </div>
+            <Link className="link-arrow" href="/services#estimator">
+              <span>{t.svcLink}</span>
+              <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
+
+          <ServicesBento onPickService={setPickedService} />
+
+          <div className="story-npr-strip">
+            <div>
+              <strong>{t.nprStripTitle}</strong>
+              <p>{t.nprStripSub}</p>
+            </div>
+            <Link
+              className="btn btn-emerald"
+              href="/services#estimator"
+              onClick={() => trackEvent("home_estimator_cta_click")}
+            >
+              <span>{t.nprStripCta} &rarr;</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          3. CLEAN 5-PROJECT PORTFOLIO GRID (IMAGE + CLIENT NAME + LINK)
+          ========================================================= */}
+      <section className="section" id="projects">
+        <div className="container">
+          <div className="section-head">
             <div>
               <span className="kicker">{t.kPortfolio}</span>
               <h2>
@@ -232,7 +267,7 @@ export function HomeInteractive() {
                 <div className="proj-body proj-body-clean">
                   <div className="proj-info">
                     <h3>{proj.title}</h3>
-                    <span className="proj-domain">{proj.url}</span>
+                    <span className="proj-domain notranslate">{proj.url}</span>
                   </div>
                   <span className="proj-arrow" aria-hidden="true">
                     <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -258,11 +293,11 @@ export function HomeInteractive() {
       </section>
 
       {/* =========================================================
-          3. SEE HOW YOUR BUSINESS LOOKS ONLINE
+          4. SEE HOW YOUR BUSINESS LOOKS ONLINE
           ========================================================= */}
-      <section className="section" id="preview">
+      <section className="section section-cream-alt" id="preview">
         <div className="container">
-          <div className="client-focus-card" data-animate="up">
+          <div className="client-focus-card">
             <div className="cf-header">
               <div>
                 <span className="kicker">{t.kClientFirst}</span>
@@ -341,49 +376,10 @@ export function HomeInteractive() {
       </section>
 
       {/* =========================================================
-          4. REDESIGNED SERVICES & TRANSPARENT NPR PRICING
-          ========================================================= */}
-      <section className="section section-cream-alt" id="services">
-        <div className="container">
-          <div className="section-head" data-animate="up">
-            <div>
-              <span className="kicker">{t.kServices}</span>
-              <h2>
-                {t.svcHeading1} <em>{t.svcHeadingEm}</em>
-              </h2>
-            </div>
-            <Link className="link-arrow" href="/services#estimator">
-              <span>{t.svcLink}</span>
-              <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
-
-          <ServicesBento onPickService={setPickedService} />
-
-          <div className="story-npr-strip" data-animate="up">
-            <div>
-              <strong>{t.nprStripTitle}</strong>
-              <p>{t.nprStripSub}</p>
-            </div>
-            <Link
-              className="btn btn-emerald"
-              href="/services#estimator"
-              onClick={() => trackEvent("home_estimator_cta_click")}
-            >
-              <span>{t.nprStripCta} &rarr;</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
           5. UNIFIED CONTACT & QUOTE STUDIO
           ========================================================= */}
       <section className="section" id="contact">
-        <div className="container" data-animate="up">
+        <div className="container">
           <ContactShell
             selectedService={pickedService}
             headingKicker={t.contactKicker}
@@ -422,7 +418,7 @@ export function HomeInteractive() {
               </button>
             </div>
             <div className="modal-body">
-              <span className="modal-domain-label">{modalProj.url}</span>
+              <span className="modal-domain-label notranslate">{modalProj.url}</span>
               <h3 id="modal-title">{modalProj.title}</h3>
               <p>{modalProj.summary}</p>
               <ul className="modal-features">

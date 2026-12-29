@@ -9,19 +9,13 @@ export function ProjectsDirectory() {
     <>
       <section className="page-hero">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Projects</span>
-          </nav>
           <div className="page-hero-row">
             <div>
-              <span className="kicker">Our Portfolio</span>
               <h1>
-                Selected <em>Client</em> Work.
+                Selected <em>Projects.</em>
               </h1>
               <p className="page-lead">
-                Real websites crafted by WebAagan for travel agencies, e-commerce brands, clinics, and institutions across Nepal.
+                Real websites built for Nepali businesses.
               </p>
             </div>
           </div>

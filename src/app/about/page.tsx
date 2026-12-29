@@ -13,19 +13,13 @@ export default function AboutPage() {
     <>
       <section className="page-hero">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>About</span>
-          </nav>
           <div className="page-hero-row">
             <div>
-              <span className="kicker">About WebAagan</span>
               <h1>
-                Built in Kohalpur, <em>trusted</em> across Nepal.
+                About <em>WebAagan.</em>
               </h1>
               <p className="page-lead">
-                WebAagan builds clean, mobile-first websites for Nepali businesses &mdash; travel agencies, online stores, clinics, hotels, NGOs, and schools &mdash; so customers can find you, trust you, and contact you easily.
+                A Kohalpur web studio crafting clean websites across Nepal.
               </p>
             </div>
           </div>

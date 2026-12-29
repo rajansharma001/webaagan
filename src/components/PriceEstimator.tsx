@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { BRAND, buildWhatsAppUrl } from "@/data/webaagan";
-import { useLanguage } from "./LanguageContext";
 import { trackEvent } from "./AnalyticsScripts";
 
 interface SiteType {
@@ -90,9 +89,9 @@ function formatNpr(amount: number) {
 }
 
 export function PriceEstimator() {
-  const { lang } = useLanguage();
   const [selectedTypeId, setSelectedTypeId] = useState<string>("growth");
   const [selectedAddons, setSelectedAddons] = useState<string[]>(["maps_wa"]);
+  const isNp = false;
 
   const siteType = SITE_TYPES.find((s) => s.id === selectedTypeId) ?? SITE_TYPES[1];
 
@@ -121,8 +120,6 @@ export function PriceEstimator() {
     `• Estimated Budget: ${formatNpr(totalLow)} – ${formatNpr(totalHigh)}`,
     "Can we discuss a free demo for my business?",
   ].join("\n");
-
-  const isNp = lang === "np";
 
   return (
     <div className="estimator-shell" id="estimator">

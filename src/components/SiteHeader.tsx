@@ -11,7 +11,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const { lang, setLang } = useLanguage();
-  const t = COPY[lang];
+  const t = COPY.en;
 
   const navItems = [
     { href: "/", label: t.navHome },
@@ -29,7 +29,7 @@ export function SiteHeader() {
   return (
     <header className="site-header" id="site-header">
       <div className="container header-inner">
-        <Link className="brand" href="/" aria-label="WebAagan Home">
+        <Link className="brand notranslate" href="/" aria-label="WebAagan Home">
           <span className="brand-logo-wrap">
             <img src="/assets/logo-icon.png" alt="WebAagan logo" />
           </span>
@@ -55,8 +55,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          {/* Crisp EN / नेपाली Switcher */}
-          <div className="lang-toggle" role="group" aria-label="Language switcher">
+          {/* Crisp EN / नेपाली Google Translate Switcher */}
+          <div className="lang-toggle notranslate" role="group" aria-label="Language switcher">
             <button
               type="button"
               className={`lang-btn ${lang === "en" ? "is-active" : ""}`}
