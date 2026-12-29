@@ -3093,9 +3093,9 @@ a.navy-row:hover {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: 0;
   z-index: 840;
-  padding: 0 12px;
+  padding: 0;
   pointer-events: none;
   display: flex;
   justify-content: center;
@@ -5027,30 +5027,37 @@ html[data-lang="np"] h2 em {
     padding: 15px !important;
   }
   .mobile-island {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 14px 14px 0 0 !important;
     background: var(--navy-deep) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    padding: 6px !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+    padding: 6px 6px max(8px, env(safe-area-inset-bottom)) !important;
+    grid-template-columns: 1fr 1fr 74px 1fr 1fr !important;
+    box-shadow: 0 -8px 28px rgba(9, 30, 58, 0.28) !important;
   }
   .mi-item {
     color: #cbd5e1 !important;
+    padding: 5px 2px !important;
   }
   .mi-item.is-active {
     color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.14) !important;
+    background: transparent !important;
   }
   .mi-wa-fab {
-    width: 56px !important;
-    height: 56px !important;
+    width: 64px !important;
+    height: 64px !important;
     padding: 0 !important;
-    margin: -18px 6px -6px !important;
+    margin: -28px auto 0 !important;
     border-radius: 50% !important;
-    background: var(--emerald) !important;
+    background: linear-gradient(135deg, #0b6e4f 0%, #10956a 100%) !important;
     color: #ffffff !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    border: 3px solid var(--cream) !important;
-    box-shadow: 0 10px 24px rgba(11, 110, 79, 0.45) !important;
+    border: 2px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow: 0 10px 24px rgba(11, 110, 79, 0.48), 0 4px 10px rgba(9, 30, 58, 0.35) !important;
     justify-self: center;
   }
   .mi-wa-pulse {
