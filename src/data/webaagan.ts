@@ -383,9 +383,10 @@ export const NPR_PACKAGES = [
     featured: false,
     title: "Business Starter Website",
     price: "From Rs. 14,999",
+    priceUsd: "From $199",
     priceNote: "Template WordPress Theme · 1st-yr Domain & Hosting",
     summary:
-      "Ideal entry package for local clinics, travel agencies, hotels & shops across Banke, Bardiya, Surkhet & Nepal.",
+      "Ideal entry package for local clinics, travel agencies, hotels & shops across Nepal & worldwide.",
     features: [
       "4–7 pages built on a clean WordPress template theme",
       "1st-year domain & shared hosting included (renewal Yr 2+)",
@@ -403,6 +404,7 @@ export const NPR_PACKAGES = [
     featured: true,
     title: "Multi-Page Growth Website",
     price: "Starting Rs. 29,999",
+    priceUsd: "Starting $349",
     priceNote: "Custom WordPress Theme · 1st-yr Domain & Hosting",
     summary:
       "Best for growing clinics, schools, travel companies, hotels & NGOs needing bespoke design and deeper SEO.",
@@ -423,6 +425,7 @@ export const NPR_PACKAGES = [
     featured: false,
     title: "Online Store or Next.js Site",
     price: "From Rs. 39,999",
+    priceUsd: "From $499",
     priceNote: "Custom WordPress Store or Next.js Frontend Site",
     summary:
       "For online stores, showrooms, NGOs & brands needing product catalogs or ultra-fast Next.js architecture.",
@@ -443,16 +446,19 @@ export const PACKAGE_ADDONS = [
   {
     title: "Online Payment Gateway",
     price: "From Rs. 15,000+",
-    desc: "eSewa, Khalti, Fonepay or card gateway integration (excludes bank/provider merchant fees & requires PAN/VAT registration).",
+    priceUsd: "From $149+",
+    desc: "eSewa, Khalti, Fonepay, Stripe or card checkout integration (excludes bank/provider merchant fees).",
   },
   {
     title: "Full-Stack Custom Web App",
     price: "From Rs. 55,000+",
+    priceUsd: "From $699+",
     desc: "Custom Next.js, React & Node.js backend with database, auth & admin dashboard.",
   },
   {
     title: "Monthly Care Plan",
     price: "Rs. 1,500–2,500 / mo",
+    priceUsd: "$29–$49 / mo",
     desc: "Regular backups, photo & price updates, security checks & WhatsApp support.",
   },
 ] as const;

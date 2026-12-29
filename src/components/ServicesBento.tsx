@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { useCurrency } from "./CurrencyContext";
 
 interface ServicesBentoProps {
   onPickService?: (service: string) => void;
@@ -13,6 +14,7 @@ const SERVICE_CARDS = [
     title: "Business Websites",
     serviceKey: "Business Website",
     tag: "From Rs. 14,999",
+    tagUsd: "From $199",
     desc: "Fast, mobile-first sites for clinics, hotels, travel agencies & offices — ready in 7–14 days.",
     chips: ["Domain & Hosting", "WhatsApp & Call", "Custom Linktree"],
     cta: "Start Website",
@@ -29,6 +31,7 @@ const SERVICE_CARDS = [
     title: "Google Maps & Search SEO",
     serviceKey: "Business Website",
     tag: "Included Free",
+    tagUsd: "Included Free",
     desc: "Get discovered on Google Search & Maps across Banke, Bardiya, Surkhet, all Nepal & worldwide.",
     chips: ["Search Console", "Google Maps Pin", "90+ Custom Speed"],
     cta: "Get Found",
@@ -44,6 +47,7 @@ const SERVICE_CARDS = [
     title: "Online Stores & Custom Apps",
     serviceKey: "Online Store",
     tag: "From Rs. 39,999",
+    tagUsd: "From $499",
     desc: "Product catalogs and modern web apps crafted with Custom WordPress or Next.js, React & Node.js.",
     chips: ["WooCommerce / Next.js", "COD & WhatsApp", "Gateway Add-on"],
     cta: "Launch Store",
@@ -60,6 +64,7 @@ const SERVICE_CARDS = [
     title: "Redesign & Local Care",
     serviceKey: "Website Redesign",
     tag: "Custom Upgrade",
+    tagUsd: "Custom Upgrade",
     desc: "Refresh slow, outdated sites into crisp mobile experiences backed by friendly Kohalpur support.",
     chips: ["Modern UI Refresh", "Speed Tuning", "WhatsApp Support"],
     cta: "Upgrade Site",
@@ -75,6 +80,8 @@ const SERVICE_CARDS = [
 ];
 
 export function ServicesBento({ onPickService }: ServicesBentoProps) {
+  const { currency } = useCurrency();
+  const isUsd = currency === "USD";
   const handlePick = (svc: string, e: React.MouseEvent<HTMLAnchorElement>) => {
     if (onPickService) {
       e.preventDefault();
@@ -90,7 +97,9 @@ export function ServicesBento({ onPickService }: ServicesBentoProps) {
         <article key={card.num} className="svc-clean-card">
           <div className="svc-card-top">
             <span className="svc-icon-box">{card.icon}</span>
-            <span className="svc-price-tag notranslate">{card.tag}</span>
+            <span className="svc-price-tag notranslate">
+              {isUsd ? card.tagUsd : card.tag}
+            </span>
           </div>
 
           <h3>{card.title}</h3>

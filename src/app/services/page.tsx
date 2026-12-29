@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BRAND, NPR_PACKAGES, PACKAGE_ADDONS, buildWhatsAppUrl } from "@/data/webaagan";
+import { BRAND, buildWhatsAppUrl } from "@/data/webaagan";
+import { ServicesPackagesClient } from "@/components/ServicesPackagesClient";
 
 export const metadata: Metadata = {
-  title: "Services & NPR Pricing",
+  title: "Services & Pricing (NPR / USD)",
   description:
-    "WebAagan web design packages starting from Rs. 14,999 (4–7 pages Template WordPress), Rs. 29,999 (8–14 pages Custom WordPress, 90+ PageSpeed) & Rs. 39,999 (WooCommerce / Next.js) — with 1st-yr domain & hosting, SEO, Google Maps & Linktree. International projects quoted in USD.",
+    "WebAagan web design packages in NPR (From Rs. 14,999, Rs. 29,999, Rs. 39,999) and competitive USD ($199, $349, $499) for international clients — with 1st-yr domain & hosting, SEO, Google Maps & custom Linktree.",
 };
 
 export default function ServicesPage() {
@@ -19,7 +20,7 @@ export default function ServicesPage() {
                 Services &amp; <em>Pricing.</em>
               </h1>
               <p className="page-lead">
-                Transparent NPR packages — international projects quoted in USD.
+                Transparent packages in NPR for Nepal and competitive USD for international clients.
               </p>
             </div>
           </div>
@@ -28,61 +29,7 @@ export default function ServicesPage() {
 
       <section className="section section-cream-alt" id="packages">
         <div className="container">
-          <div className="packages-grid">
-            {NPR_PACKAGES.map((pkg) => (
-              <article
-                key={pkg.key}
-                className={`pkg-card ${pkg.featured ? "pkg-featured" : ""}`}
-              >
-                <span className={`pkg-label ${pkg.featured ? "pkg-label-accent" : ""}`}>
-                  {pkg.badge}
-                </span>
-                <h3>{pkg.title}</h3>
-                <div className="pkg-price-row">
-                  <span className="pkg-price notranslate">{pkg.price}</span>
-                  <span className="pkg-price-note">{pkg.priceNote}</span>
-                </div>
-                <p>{pkg.summary}</p>
-                <ul className="pkg-list">
-                  {pkg.features.map((feat) => (
-                    <li key={feat}>
-                      <svg className="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                        <path d="M20 6 9 17l-5-5" />
-                      </svg>
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  className={`btn ${pkg.featured ? "btn-primary" : "btn-outline"} btn-block`}
-                  href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
-                >
-                  {pkg.cta}
-                </Link>
-              </article>
-            ))}
-          </div>
-
-          <div className="addons-wrap">
-            <div className="addons-head">
-              <h3>Optional Add-Ons &amp; Upgrades</h3>
-              <span>International projects quoted in USD</span>
-            </div>
-            <div className="addons-grid">
-              {PACKAGE_ADDONS.map((addon) => (
-                <div key={addon.title} className="addon-card">
-                  <div className="addon-top">
-                    <strong>{addon.title}</strong>
-                    <span className="addon-price notranslate">{addon.price}</span>
-                  </div>
-                  <p>{addon.desc}</p>
-                </div>
-              ))}
-            </div>
-            <p className="pricing-footnote">
-              1st-year domain &amp; shared hosting included in every package. Standard annual renewal applies from Year 2 (typically Rs. 6,000&ndash;10,000/yr). International clients are quoted in USD.
-            </p>
-          </div>
+          <ServicesPackagesClient />
         </div>
       </section>
 

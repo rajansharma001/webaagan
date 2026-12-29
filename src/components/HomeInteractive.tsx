@@ -11,12 +11,15 @@ import { ServicesBento } from "./ServicesBento";
 import { ContactShell } from "./ContactShell";
 import { ShowreelModal } from "./ShowreelModal";
 import { COPY } from "./LanguageContext";
+import { useCurrency } from "./CurrencyContext";
 import { trackEvent } from "./AnalyticsScripts";
 
 const DECK_PROJECTS = PROJECTS.slice(0, 4);
 
 export function HomeInteractive() {
   const t = COPY.en;
+  const { currency } = useCurrency();
+  const isUsd = currency === "USD";
 
   const [deckIdx, setDeckIdx] = useState(0);
   const [pickedService, setPickedService] = useState("Business Website");
@@ -192,7 +195,7 @@ export function HomeInteractive() {
               </h2>
             </div>
             <Link className="link-arrow" href="/services#packages">
-              <span>{t.svcLink}</span>
+              <span>{isUsd ? "View USD packages" : "View NPR packages"}</span>
               <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
@@ -206,7 +209,9 @@ export function HomeInteractive() {
           <div className="home-pricing-band">
             <div className="hpb-top">
               <div>
-                <span className="hpb-kicker">Transparent NPR Packages</span>
+                <span className="hpb-kicker">
+                  {isUsd ? "International USD Packages" : "Transparent NPR Packages"}
+                </span>
                 <h3>Simple pricing. Everything included to launch.</h3>
                 <ul className="hpb-inclusions" aria-label="Included in every package">
                   <li>1st-Yr Domain &amp; Hosting</li>
@@ -224,26 +229,28 @@ export function HomeInteractive() {
                 >
                   <span>Compare Packages &rarr;</span>
                 </Link>
-                <span className="hpb-usd-note">International projects quoted in USD</span>
+                <span className="hpb-usd-note">
+                  {isUsd ? "Switch to NPR using bottom-left toggle" : "International? Switch to USD below"}
+                </span>
               </div>
             </div>
 
             <div className="hpb-tiers">
               <Link className="hpb-tier" href="/services#packages">
                 <span className="hpb-tier-name">Starter</span>
-                <strong className="notranslate">From Rs. 14,999</strong>
+                <strong className="notranslate">{isUsd ? "From $199" : "From Rs. 14,999"}</strong>
                 <span className="hpb-tier-meta">4–7 Pages &middot; Template WP</span>
               </Link>
 
               <Link className="hpb-tier is-featured" href="/services#packages">
                 <span className="hpb-tier-name">Growth &middot; Popular</span>
-                <strong className="notranslate">Rs. 29,999</strong>
+                <strong className="notranslate">{isUsd ? "Starting $349" : "Rs. 29,999"}</strong>
                 <span className="hpb-tier-meta">8–14 Pages &middot; Custom WP</span>
               </Link>
 
               <Link className="hpb-tier" href="/services#packages">
                 <span className="hpb-tier-name">Store / Next.js</span>
-                <strong className="notranslate">From Rs. 39,999</strong>
+                <strong className="notranslate">{isUsd ? "From $499" : "From Rs. 39,999"}</strong>
                 <span className="hpb-tier-meta">WooCommerce or Next.js</span>
               </Link>
             </div>

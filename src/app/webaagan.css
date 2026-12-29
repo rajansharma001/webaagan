@@ -5948,3 +5948,89 @@ font {
     font-size: 11.5px;
   }
 }
+
+/* 12. Floating NPR / USD Currency Toggle + Inline /services Switch */
+.currency-fab {
+  position: fixed;
+  left: 18px;
+  bottom: 24px;
+  z-index: 825;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 26px rgba(13, 44, 84, 0.16);
+}
+.cfab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.cfab-btn.is-active {
+  background: var(--navy);
+  color: #ffffff;
+}
+.cfab-btn:hover:not(.is-active) {
+  color: var(--navy);
+  background: var(--cream-alt);
+}
+@media (max-width: 767px) {
+  .currency-fab {
+    left: 14px;
+    bottom: 88px; /* Cleanly above floating mobile dock, opposite Scroll-to-Top */
+  }
+  .cfab-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+}
+
+.pkg-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pkg-region-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.pkg-inline-switch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.pkg-inline-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.pkg-inline-switch button.is-active {
+  background: var(--navy);
+  color: #ffffff;
+}
