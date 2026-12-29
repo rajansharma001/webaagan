@@ -179,22 +179,14 @@ export default async function ProjectDetailPage({
           </div>
           <div className="projects-grid">
             {moreProjects.map((mp) => (
-              <Link key={mp.slug} className="project-card" href={`/projects/${mp.slug}`}>
+              <Link key={mp.slug} className="project-card project-card-clean" href={`/projects/${mp.slug}`}>
                 <div className="proj-media">
                   <img src={mp.image} alt={mp.title} loading="lazy" />
-                  <div className="proj-media-overlay">
-                    <span className="status-badge badge-done">{mp.statusLabel}</span>
-                    <span className="proj-loc-badge">{mp.location}</span>
-                  </div>
                 </div>
-                <div className="proj-body">
+                <div className="proj-body proj-body-clean">
                   <div className="proj-info">
                     <h3>{mp.title}</h3>
-                    <div className="proj-tags">
-                      {mp.tags.map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </div>
+                    <span className="proj-domain">{mp.url}</span>
                   </div>
                   <span className="proj-arrow" aria-hidden="true">
                     ↗

@@ -64,20 +64,24 @@ export const COPY = {
     startProject: "Start Project",
 
     // Hero
-    heroTitle1: "Clean Websites Built to Bring",
+    heroEyebrow: "Kohalpur, Banke · Serving All Nepal",
+    heroTitle1: "Websites Built to Bring",
     heroTitleEm: "Nepali Customers.",
     heroLead:
-      "Fast, mobile-first websites with clear services, Google Maps, and 1-tap WhatsApp inquiries — crafted in Kohalpur for businesses across Nepal.",
+      "Fast, mobile-first websites with clear services, Google Maps, and 1-tap WhatsApp inquiries — designed to turn visitors into real calls.",
     ctaQuote: "Get Free Quote",
     ctaReel: "60s Showreel",
-    trust1: "Fast on Nepali 4G",
-    trust2: "Google Maps Ready",
-    trust3: "Launch in 7–14 Days",
+    m1Val: "4G Fast",
+    m1Sub: "Mobile-first speed",
+    m2Val: "Google Maps",
+    m2Sub: "Easy to find",
+    m3Val: "7–14 Days",
+    m3Sub: "Ready to launch",
 
     // Projects
     kPortfolio: "Our Work",
-    projHeading1: "Live &",
-    projHeadingEm: "Featured",
+    projHeading1: "Selected",
+    projHeadingEm: "Client",
     projHeading2: "Projects",
     viewAllProjects: "View All Projects",
 
@@ -122,20 +126,24 @@ export const COPY = {
     startProject: "प्रोजेक्ट सुरु",
 
     // Hero
+    heroEyebrow: "कोहलपुर, बाँके · सम्पूर्ण नेपालभरि सेवा",
     heroTitle1: "ग्राहक ल्याउने आधुनिक",
     heroTitleEm: "नेपाली बिजनेस वेबसाइट।",
     heroLead:
-      "मोबाइलमा छिटो खुल्ने, Google Maps र सिधै WhatsApp बुकिङसहितको सफा वेबसाइट — कोहलपुरबाट सम्पूर्ण नेपालका बिजनेसका लागि।",
+      "मोबाइलमा छिटो खुल्ने, Google Maps र सिधै WhatsApp बुकिङसहितको सफा वेबसाइट — तपाईंको बिजनेसमा प्रत्यक्ष कल र ग्राहक ल्याउन।",
     ctaQuote: "फ्री कोटेसन",
     ctaReel: "६० सेकेन्ड डेमो",
-    trust1: "4G मा छिटो खुल्ने",
-    trust2: "Google Maps सेटअप",
-    trust3: "७–१४ दिनमा तयार",
+    m1Val: "4G मा छिटो",
+    m1Sub: "मोबाइल-फर्स्ट स्पीड",
+    m2Val: "Google Maps",
+    m2Sub: "सजिलै भेटिने लोकेसन",
+    m3Val: "७–१४ दिन",
+    m3Sub: "तयार र लाइभ",
 
     // Projects
     kPortfolio: "हाम्रो काम",
-    projHeading1: "लाइभ र",
-    projHeadingEm: "प्रमुख",
+    projHeading1: "प्रमुख",
+    projHeadingEm: "ग्राहक",
     projHeading2: "प्रोजेक्टहरू",
     viewAllProjects: "सबै प्रोजेक्ट हेर्नुहोस्",
 
@@ -148,7 +156,7 @@ export const COPY = {
     // Services
     kServices: "सेवा र मूल्य",
     svcHeading1: "ग्राहक र कल",
-    svcHeadingEm: "ल्याउने डिजाइन",
+    svcHeadingEm: "ल्याउने सेवाहरू",
     svcLink: "प्याकेज र NPR क्याल्कुलेटर",
     nprStripTitle: "स्पष्ट नेपाली मूल्य — रु. १४,९९९ बाट सुरु",
     nprStripSub: "३ क्लिकमा वेबसाइटको अनुमानित खर्च हेर्नुहोस् — कुनै लुकेको शुल्क छैन।",

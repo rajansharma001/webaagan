@@ -141,7 +141,7 @@ export function ContactShell({
           </div>
         </div>
 
-        {/* All 6 Verified Social Links + Founder Portfolio */}
+        {/* All 6 Verified WebAagan Social Links (3 equal columns per row) */}
         <div className="navy-links">
           {BRAND.socials.map((s) => (
             <a
@@ -158,18 +158,6 @@ export function ContactShell({
               </svg>
             </a>
           ))}
-          <a
-            className="navy-link-chip"
-            href={BRAND.founderPortfolio}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>rajansharma.info.np</span>
-            <svg className="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" />
-            </svg>
-          </a>
         </div>
       </div>
 

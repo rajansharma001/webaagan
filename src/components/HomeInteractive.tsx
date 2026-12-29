@@ -6,6 +6,7 @@ import {
   PROJECTS,
   CLIENT_FOCUS_TABS,
   ProjectCase,
+  buildWhatsAppUrl,
 } from "@/data/webaagan";
 import { ServicesBento } from "./ServicesBento";
 import { ContactShell } from "./ContactShell";
@@ -21,7 +22,6 @@ export function HomeInteractive() {
 
   const [deckIdx, setDeckIdx] = useState(0);
   const [focusKey, setFocusKey] = useState(CLIENT_FOCUS_TABS[0].key);
-  const [filter, setFilter] = useState<"all" | "live" | "showcase">("all");
   const [pickedService, setPickedService] = useState("Business Website");
   const [modalProj, setModalProj] = useState<ProjectCase | null>(null);
   const [reelOpen, setReelOpen] = useState(false);
@@ -37,14 +37,6 @@ export function HomeInteractive() {
   const currentFocus =
     CLIENT_FOCUS_TABS.find((tab) => tab.key === focusKey) ?? CLIENT_FOCUS_TABS[0];
 
-  const filteredProjects =
-    filter === "all"
-      ? PROJECTS.slice(0, 3)
-      : PROJECTS.filter((p) => p.filterKey === filter);
-
-  const liveCount = PROJECTS.filter((p) => p.filterKey === "live").length;
-  const showcaseCount = PROJECTS.filter((p) => p.filterKey === "showcase").length;
-
   const jumpToContactWithService = (svc: string) => {
     setPickedService(svc);
     const el = document.getElementById("contact");
@@ -54,12 +46,14 @@ export function HomeInteractive() {
   return (
     <>
       {/* =========================================================
-          1. CLEAN MOBILE-FIRST HERO + LIVE DECK
+          1. REDESIGNED MOBILE-FIRST HERO + ARCHITECTURAL METRIC BAR
           ========================================================= */}
       <section className="hero">
         <div className="container">
           <div className="hero-grid">
             <div className="hero-copy" data-animate="up">
+              <span className="hero-eyebrow">{t.heroEyebrow}</span>
+
               <h1>
                 {t.heroTitle1} <em>{t.heroTitleEm}</em>
               </h1>
@@ -89,29 +83,49 @@ export function HomeInteractive() {
                 </button>
               </div>
 
-              <ul className="hero-trust-inline" aria-label="Key highlights">
-                <li>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>{t.trust1}</span>
-                </li>
-                <li>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>{t.trust2}</span>
-                </li>
-                <li>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>{t.trust3}</span>
-                </li>
-              </ul>
+              {/* Redesigned 3-Column Architectural Metric Strip */}
+              <div className="hero-metrics-bar" aria-label="Core studio guarantees">
+                <div className="hm-item">
+                  <span className="hm-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>{t.m1Val}</strong>
+                    <span>{t.m1Sub}</span>
+                  </div>
+                </div>
+
+                <div className="hm-item">
+                  <span className="hm-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>{t.m2Val}</strong>
+                    <span>{t.m2Sub}</span>
+                  </div>
+                </div>
+
+                <div className="hm-item">
+                  <span className="hm-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>{t.m3Val}</strong>
+                    <span>{t.m3Sub}</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Interactive Real-Screenshot Showcase Deck */}
+            {/* Clean Real-Screenshot Showcase Deck */}
             <div className="hero-deck" data-animate="up" data-delay="1" aria-label="Interactive WebAagan showcase">
               <div className="deck-frame">
                 <div className="deck-chrome">
@@ -121,7 +135,6 @@ export function HomeInteractive() {
                     <span />
                   </div>
                   <span className="chrome-url">{currentDeck.url}</span>
-                  <span className="status-badge badge-done">{currentDeck.statusLabel}</span>
                 </div>
 
                 <div className="deck-viewport">
@@ -136,20 +149,13 @@ export function HomeInteractive() {
 
                   <div className="deck-caption">
                     <div className="deck-caption-left">
-                      <span className="deck-loc">
-                        <svg className="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                          <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-                          <circle cx="12" cy="10" r="3" />
-                        </svg>
-                        <span>{currentDeck.location}</span>
-                      </span>
                       <strong>{currentDeck.title}</strong>
-                      <span>{currentDeck.tags.join(" · ")}</span>
+                      <span>{currentDeck.url}</span>
                     </div>
                     <button
                       className="deck-open-btn"
                       type="button"
-                      aria-label={`Inspect ${currentDeck.title}`}
+                      aria-label={`Preview ${currentDeck.title}`}
                       onClick={() => setModalProj(currentDeck)}
                     >
                       <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
@@ -170,7 +176,6 @@ export function HomeInteractive() {
                       aria-selected={idx === deckIdx}
                       onClick={() => setDeckIdx(idx)}
                     >
-                      <span className="dt-tag">{proj.statusLabel}</span>
                       <strong>{proj.shortTitle}</strong>
                       {idx === deckIdx && <span key={`p-${deckIdx}`} className="dt-progress" aria-hidden="true" />}
                     </button>
@@ -183,7 +188,7 @@ export function HomeInteractive() {
       </section>
 
       {/* =========================================================
-          2. REAL PORTFOLIO PROJECTS (CLEAN, NO DUPLICATION)
+          2. CLEAN 5-PROJECT PORTFOLIO GRID (IMAGE + CLIENT NAME + LINK)
           ========================================================= */}
       <section className="section section-cream-alt" id="projects">
         <div className="container">
@@ -195,45 +200,23 @@ export function HomeInteractive() {
               </h2>
             </div>
 
-            <div className="project-tabs" role="tablist" aria-label="Filter projects">
-              <button
-                className={`proj-tab ${filter === "all" ? "is-active" : ""}`}
-                type="button"
-                role="tab"
-                aria-selected={filter === "all"}
-                onClick={() => setFilter("all")}
-              >
-                All ({PROJECTS.length})
-              </button>
-              <button
-                className={`proj-tab ${filter === "live" ? "is-active" : ""}`}
-                type="button"
-                role="tab"
-                aria-selected={filter === "live"}
-                onClick={() => setFilter("live")}
-              >
-                Live ({liveCount})
-              </button>
-              <button
-                className={`proj-tab ${filter === "showcase" ? "is-active" : ""}`}
-                type="button"
-                role="tab"
-                aria-selected={filter === "showcase"}
-                onClick={() => setFilter("showcase")}
-              >
-                Showcases ({showcaseCount})
-              </button>
-            </div>
+            <Link className="link-arrow" href="/projects">
+              <span>{t.viewAllProjects}</span>
+              <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </Link>
           </div>
 
-          <div className="projects-grid projects-grid-home">
-            {filteredProjects.map((proj) => (
+          <div className="projects-grid-five">
+            {PROJECTS.map((proj) => (
               <article
                 key={proj.slug}
-                className="project-card"
+                className="project-card project-card-clean"
                 tabIndex={0}
                 role="button"
-                aria-label={`Inspect ${proj.title} project`}
+                aria-label={`Inspect ${proj.title}`}
                 onClick={() => setModalProj(proj)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -244,20 +227,12 @@ export function HomeInteractive() {
               >
                 <div className="proj-media">
                   <img src={proj.image} alt={`${proj.title} website preview`} />
-                  <div className="proj-media-overlay">
-                    <span className="status-badge badge-done">{proj.statusLabel}</span>
-                    <span className="proj-loc-badge">{proj.location}</span>
-                  </div>
                 </div>
 
-                <div className="proj-body">
+                <div className="proj-body proj-body-clean">
                   <div className="proj-info">
                     <h3>{proj.title}</h3>
-                    <div className="proj-tags">
-                      {proj.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
+                    <span className="proj-domain">{proj.url}</span>
                   </div>
                   <span className="proj-arrow" aria-hidden="true">
                     <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -271,8 +246,8 @@ export function HomeInteractive() {
           </div>
 
           <div className="home-proj-more">
-            <Link className="btn btn-outline btn-sm" href="/projects">
-              <span>{t.viewAllProjects} ({PROJECTS.length})</span>
+            <Link className="btn btn-outline" href="/projects">
+              <span>{t.viewAllProjects}</span>
               <svg className="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
@@ -283,7 +258,7 @@ export function HomeInteractive() {
       </section>
 
       {/* =========================================================
-          3. SEE HOW YOUR BUSINESS LOOKS ONLINE (COMPACT)
+          3. SEE HOW YOUR BUSINESS LOOKS ONLINE
           ========================================================= */}
       <section className="section" id="preview">
         <div className="container">
@@ -349,7 +324,6 @@ export function HomeInteractive() {
                       src={currentFocus.image}
                       alt={`${currentFocus.mockName} website preview`}
                     />
-                    <span className="cfp-badge">{currentFocus.badge}</span>
                   </div>
                   <div className="cfp-body">
                     <strong>{currentFocus.mockName}</strong>
@@ -367,7 +341,7 @@ export function HomeInteractive() {
       </section>
 
       {/* =========================================================
-          4. SERVICES & TRANSPARENT NPR PRICING
+          4. REDESIGNED SERVICES & TRANSPARENT NPR PRICING
           ========================================================= */}
       <section className="section section-cream-alt" id="services">
         <div className="container">
@@ -420,7 +394,7 @@ export function HomeInteractive() {
       </section>
 
       {/* =========================================================
-          MODALS (SHOWREEL VIDEO + PROJECT QUICK-VIEW)
+          MODALS (SHOWREEL VIDEO + CLEAN PROJECT POPUP)
           ========================================================= */}
       <ShowreelModal open={reelOpen} onClose={() => setReelOpen(false)} />
 
@@ -448,12 +422,7 @@ export function HomeInteractive() {
               </button>
             </div>
             <div className="modal-body">
-              <div className="modal-meta-row">
-                <span className="status-badge badge-done">{modalProj.statusLabel}</span>
-                <span className="modal-loc">
-                  {modalProj.location} &middot; {modalProj.url}
-                </span>
-              </div>
+              <span className="modal-domain-label">{modalProj.url}</span>
               <h3 id="modal-title">{modalProj.title}</h3>
               <p>{modalProj.summary}</p>
               <ul className="modal-features">
@@ -462,16 +431,9 @@ export function HomeInteractive() {
                 ))}
               </ul>
               <div className="modal-actions">
-                <Link
-                  className="btn btn-primary btn-block"
-                  href={`/projects/${modalProj.slug}`}
-                  onClick={() => setModalProj(null)}
-                >
-                  View Full Case Study &rarr;
-                </Link>
                 {modalProj.liveUrl ? (
                   <a
-                    className="btn btn-outline btn-block"
+                    className="btn btn-primary btn-block"
                     href={modalProj.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -479,18 +441,28 @@ export function HomeInteractive() {
                     Visit {modalProj.url} ↗
                   </a>
                 ) : (
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-block"
-                    onClick={() => {
-                      const svc = modalProj.service;
-                      setModalProj(null);
-                      jumpToContactWithService(svc);
-                    }}
+                  <a
+                    className="btn btn-emerald btn-block"
+                    href={buildWhatsAppUrl(
+                      `Namaste WebAagan! I saw ${modalProj.title} and want a similar website for my business.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    Build Something Similar
-                  </button>
+                    Ask on WhatsApp &rarr;
+                  </a>
                 )}
+                <button
+                  type="button"
+                  className="btn btn-outline btn-block"
+                  onClick={() => {
+                    const svc = modalProj.service;
+                    setModalProj(null);
+                    jumpToContactWithService(svc);
+                  }}
+                >
+                  Build Something Similar
+                </button>
               </div>
             </div>
           </div>

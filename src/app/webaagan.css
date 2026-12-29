@@ -5037,15 +5037,438 @@ html[data-lang="np"] h2 em {
 
 @media (min-width: 900px) {
   .hero {
-    padding-top: 28px !important;
-    padding-bottom: 34px !important;
+    padding-top: 40px !important;
+    padding-bottom: 52px !important;
   }
   .section {
-    padding-top: 40px !important;
-    padding-bottom: 40px !important;
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
   }
   .contact-navy-panel,
   .quote-panel {
     padding: 28px !important;
+  }
+}
+
+/* =====================================================================
+   CLEAN STUDIO REFINEMENTS (No Light-Green Heading BGs, Hero Metrics,
+   Clean 5-Card Projects, Redesigned Services Grid, 3-Col Contact Socials)
+   ===================================================================== */
+
+/* 1. Never use light-green backgrounds behind headings or sub-labels */
+.kicker,
+.cf-eyebrow,
+.hero-eyebrow {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  display: inline-block;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  color: var(--emerald) !important;
+  margin-bottom: 8px;
+}
+.pkg-label-accent {
+  background: var(--navy) !important;
+  border-color: var(--navy) !important;
+  color: #ffffff !important;
+}
+
+/* 2. Comfortable Top & Bottom Section Breathing Space */
+.hero {
+  padding-top: 26px !important;
+  padding-bottom: 36px !important;
+}
+.section {
+  padding-top: 48px !important;
+  padding-bottom: 48px !important;
+}
+@media (max-width: 767px) {
+  .hero {
+    padding-top: 20px !important;
+    padding-bottom: 30px !important;
+  }
+  .section {
+    padding-top: 42px !important;
+    padding-bottom: 42px !important;
+  }
+}
+
+/* 3. Redesigned Hero Architectural Metric Bar */
+.hero-metrics-bar {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(13, 44, 84, 0.05);
+}
+.hm-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  position: relative;
+}
+.hm-item + .hm-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 1px;
+  background: var(--border);
+}
+.hm-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--navy);
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.hm-icon svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+.hm-item strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.hm-item > div > span {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 1px;
+  line-height: 1.25;
+}
+@media (max-width: 600px) {
+  .hero-metrics-bar {
+    margin-top: 16px;
+  }
+  .hm-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 7px;
+  }
+  .hm-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .hm-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+  .hm-item strong {
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .hm-item > div > span {
+    font-size: 9.8px;
+    line-height: 1.2;
+  }
+}
+
+/* Clean Hero Deck Chrome & Thumbs */
+.deck-chrome {
+  justify-content: flex-start !important;
+  gap: 10px;
+}
+.deck-thumb {
+  text-align: center !important;
+  justify-content: center;
+  padding: 10px 8px !important;
+}
+.deck-thumb.is-active strong {
+  color: var(--navy) !important;
+}
+
+/* 4. Clean 5-Project Balanced Grid (Zero Tags, Zero Overlays) */
+.projects-grid-five {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .projects-grid-five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .projects-grid-five {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+  }
+  /* First 3 cards span 2 columns each (3 across); last 2 cards span 3 columns each (2 balanced across) */
+  .projects-grid-five .project-card-clean {
+    grid-column: span 2;
+  }
+  .projects-grid-five .project-card-clean:nth-child(4),
+  .projects-grid-five .project-card-clean:nth-child(5) {
+    grid-column: span 3;
+  }
+}
+.project-card-clean {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+.project-card-clean .proj-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--cream-alt);
+}
+.project-card-clean .proj-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s ease;
+}
+.project-card-clean:hover .proj-media img {
+  transform: scale(1.03);
+}
+.proj-body-clean {
+  padding: 14px 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+}
+.proj-body-clean h3 {
+  font-size: 15px !important;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 2px;
+  line-height: 1.3;
+}
+.proj-domain {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--emerald);
+}
+.modal-domain-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--emerald);
+  margin-bottom: 4px;
+}
+
+/* 5. Redesigned Modern Uniform 4-Card Services Grid */
+.services-clean-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 768px) {
+  .services-clean-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+.svc-clean-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.svc-clean-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--navy);
+  box-shadow: 0 12px 28px rgba(13, 44, 84, 0.08);
+}
+.svc-clean-card.is-featured {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+.svc-clean-card.is-featured h3 {
+  color: #ffffff !important;
+}
+.svc-clean-card.is-featured .svc-desc,
+.svc-clean-card.is-featured .svc-points li {
+  color: #e2e8f0 !important;
+}
+.svc-clean-card.is-featured .svc-points svg {
+  color: var(--mint) !important;
+}
+.svc-clean-card.is-featured .svc-icon-box {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.svc-clean-card.is-featured .svc-price-tag {
+  background: rgba(94, 234, 212, 0.16);
+  color: var(--mint);
+  border-color: rgba(94, 234, 212, 0.28);
+}
+.svc-clean-card.is-featured .svc-card-link {
+  color: var(--mint);
+}
+.svc-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+.svc-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--cream-alt);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.svc-price-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px 10px;
+}
+.svc-clean-card h3 {
+  font-size: 1.05rem !important;
+  color: var(--navy);
+  margin: 0;
+}
+.svc-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.svc-points {
+  list-style: none;
+  margin: 4px 0 6px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.svc-clean-card.is-featured .svc-points {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+.svc-points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.svc-points svg {
+  color: var(--emerald);
+  flex-shrink: 0;
+}
+.svc-card-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.svc-card-link:hover {
+  color: var(--emerald);
+}
+
+/* 6. Uniform Equal-Width 3-Column Social Grid in Contact Panel (Mobile & Desktop) */
+.navy-links {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100%;
+}
+.navy-link-chip {
+  width: 100% !important;
+  justify-content: center !important;
+  padding: 9px 6px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-align: center;
+  gap: 4px !important;
+}
+
+/* 7. Always-visible [data-animate] (Zero Hydration Mismatch) + Visible Modal + Mobile Swipe Rails */
+[data-animate] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.project-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 980 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+}
+.project-modal-backdrop .modal-box {
+  position: relative !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  max-height: 88vh !important;
+  overflow-y: auto !important;
+  background: var(--surface) !important;
+  z-index: 2 !important;
+}
+.project-modal-backdrop .modal-close {
+  color: #ffffff !important;
+}
+
+@media (max-width: 767px) {
+  .projects-grid-five,
+  .services-clean-grid {
+    display: flex !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px !important;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .projects-grid-five::-webkit-scrollbar,
+  .services-clean-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .projects-grid-five .project-card-clean {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  .services-clean-grid .svc-clean-card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
   }
 }

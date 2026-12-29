@@ -34,59 +34,6 @@ export function MotionController() {
     };
   }, [pathname]);
 
-  // Smooth scroll-reveal observer across route changes (with immediate fallback)
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const nodes = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-animate]")
-    );
-    if (!nodes.length) return;
-
-    if (prefersReduced || typeof IntersectionObserver === "undefined") {
-      nodes.forEach((el) => el.classList.add("in-view"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
-
-    nodes.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.96) {
-        el.classList.add("in-view");
-      } else {
-        el.classList.remove("in-view");
-        observer.observe(el);
-      }
-    });
-
-    // Safety fallback so nothing ever stays hidden
-    const fallback = setTimeout(() => {
-      nodes.forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight + 120) {
-          el.classList.add("in-view");
-        }
-      });
-    }, 900);
-
-    return () => {
-      clearTimeout(fallback);
-      observer.disconnect();
-    };
-  }, [pathname]);
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
