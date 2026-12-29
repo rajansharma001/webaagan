@@ -18,6 +18,15 @@ export async function generateMetadata({
   return {
     title: proj.title,
     description: proj.summary,
+    alternates: {
+      canonical: `/projects/${proj.slug}`,
+    },
+    openGraph: {
+      title: `${proj.title} — WebAagan`,
+      description: proj.summary,
+      url: `https://webaagan.com/projects/${proj.slug}`,
+      images: [{ url: proj.image, width: 960, height: 600, alt: proj.title }],
+    },
   };
 }
 
@@ -73,11 +82,11 @@ export default async function ProjectDetailPage({
           {/* Desktop + Mobile Dual Real Screenshots */}
           <div className="sp-dual-preview">
             <div className="sp-hero-frame">
-              <img src={proj.image} alt={`${proj.title} desktop view`} />
+              <img src={proj.image} alt={`${proj.title} desktop view`} width={960} height={600} fetchPriority="high" />
             </div>
             <div className="sp-mobile-frame">
               <div className="sp-mobile-notch" aria-hidden="true" />
-              <img src={proj.mobileImage} alt={`${proj.title} mobile view`} />
+              <img src={proj.mobileImage} alt={`${proj.title} mobile view`} width={460} height={818} loading="lazy" decoding="async" />
             </div>
           </div>
 
@@ -168,12 +177,17 @@ export default async function ProjectDetailPage({
             {moreProjects.map((mp) => (
               <Link key={mp.slug} className="project-card project-card-clean" href={`/projects/${mp.slug}`}>
                 <div className="proj-media">
-                  <img src={mp.image} alt={mp.title} loading="lazy" />
+                  <img src={mp.image} alt={`${mp.title} website preview`} width={960} height={600} loading="lazy" decoding="async" />
                 </div>
                 <div className="proj-body proj-body-clean">
                   <div className="proj-info">
-                    <h3>{mp.title}</h3>
-                    <span className="proj-domain">{mp.url}</span>
+                    <div className="proj-title-row">
+                      <h3>{mp.title}</h3>
+                      <span className={`proj-status-badge ${mp.filterKey === "live" ? "is-live" : "is-demo"}`}>
+                        {mp.filterKey === "live" ? "Live" : "Demo"}
+                      </span>
+                    </div>
+                    <span className="proj-domain notranslate">{mp.url}</span>
                   </div>
                   <span className="proj-arrow" aria-hidden="true">
                     ↗

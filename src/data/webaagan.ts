@@ -65,8 +65,8 @@ export const PROJECTS: ProjectCase[] = [
       "Built a fast responsive travel site with Destinations, Tour Packages, Recent Trips, Services, Feedback, Google Maps, and direct phone/WhatsApp links.",
     outcome:
       "Travelers browse packages and contact the agency directly via WhatsApp, phone, or email.",
-    image: "/assets/work-ambikeshori.jpg",
-    mobileImage: "/assets/work-ambikeshori-mobile.jpg",
+    image: "/assets/work-ambikeshori.webp",
+    mobileImage: "/assets/work-ambikeshori-mobile.webp",
     service: "Business Website",
     features: [
       "Destinations, Tour Packages & Recent Trips",
@@ -94,8 +94,8 @@ export const PROJECTS: ProjectCase[] = [
       "Built a custom WooCommerce storefront with category browsing, customer accounts, wishlist, shopping cart, and light/dark mode toggle.",
     outcome:
       "Shoppers browse collections, save favorites to their wishlist, and place orders online.",
-    image: "/assets/work-banau.jpg",
-    mobileImage: "/assets/work-banau-mobile.jpg",
+    image: "/assets/work-banau.webp",
+    mobileImage: "/assets/work-banau-mobile.webp",
     service: "Online Store",
     features: [
       "Clothing, Footwear & Accessories Catalog",
@@ -123,8 +123,8 @@ export const PROJECTS: ProjectCase[] = [
       "Built a responsive travel portal with Packages, Destinations, Blog, Plan A Trip flow, NPR/USD currency display, Google Maps, and WhatsApp quote links.",
     outcome:
       "Domestic and international travelers browse packages and request custom trip quotes directly on WhatsApp.",
-    image: "/assets/work-bmw.jpg",
-    mobileImage: "/assets/work-bmw-mobile.jpg",
+    image: "/assets/work-bmw.webp",
+    mobileImage: "/assets/work-bmw-mobile.webp",
     service: "Business Website",
     features: [
       "Tour Packages, Destinations & Blog",
@@ -151,8 +151,8 @@ export const PROJECTS: ProjectCase[] = [
       "Designed a 7-page clinical layout with Quick WhatsApp Booking, 12 treatment drawers, Google Maps, and mobile Call/Book/WhatsApp actions.",
     outcome:
       "Interactive demo showing a complete local clinic workflow ready to customize for any dental or medical practice.",
-    image: "/assets/work-bheri-dental.jpg",
-    mobileImage: "/assets/work-bheri-dental-mobile.jpg",
+    image: "/assets/work-bheri-dental.webp",
+    mobileImage: "/assets/work-bheri-dental-mobile.webp",
     service: "Hotel / Clinic Site",
     features: [
       "7-Page Dental Clinic Layout",
@@ -179,8 +179,8 @@ export const PROJECTS: ProjectCase[] = [
       "Built an English & नेपाली institutional portal with structured sections for projects, gallery, team, board, careers, procurement, and downloads.",
     outcome:
       "Interactive institutional demo ready to adapt for NGOs, foundations, and public organizations.",
-    image: "/assets/work-bee-group.jpg",
-    mobileImage: "/assets/work-bee-group-mobile.jpg",
+    image: "/assets/work-bee-group.webp",
+    mobileImage: "/assets/work-bee-group-mobile.webp",
     service: "Business Website",
     features: [
       "EN / नेपाली Bilingual Switcher",
@@ -208,8 +208,8 @@ export const PROJECTS: ProjectCase[] = [
       "Built a responsive dining interface with Menu Categories, Signature Dishes, Book a Table button, Gallery, Blog, Events, and theme toggle.",
     outcome:
       "Interactive live demo ready to customize for restaurants, cafes, and lounges.",
-    image: "/assets/work-restroos.jpg",
-    mobileImage: "/assets/work-restroos-mobile.jpg",
+    image: "/assets/work-restroos.webp",
+    mobileImage: "/assets/work-restroos-mobile.webp",
     service: "Online Store",
     features: [
       "Menu Categories & Signature Dishes",
@@ -237,8 +237,8 @@ export const PROJECTS: ProjectCase[] = [
       "Created a bilingual college demo with Program, Curriculum, Notices, Results, Gallery, Contact pages, and light/dark mode.",
     outcome:
       "Interactive demo showcasing an academic portal layout for colleges and institutes.",
-    image: "/assets/work-peoples-college.jpg",
-    mobileImage: "/assets/work-peoples-college-mobile.jpg",
+    image: "/assets/work-peoples-college.webp",
+    mobileImage: "/assets/work-peoples-college-mobile.webp",
     service: "Business Website",
     features: [
       "Program & 3-Year Curriculum Pages",
@@ -266,8 +266,8 @@ export const PROJECTS: ProjectCase[] = [
       "Built a bilingual healthcare demo with Services, Doctors, Patient Stories, Health Blog, Book OPD CTA, Google Maps, and theme toggle.",
     outcome:
       "Interactive demo ready to adapt for polyclinics, hospitals, and diagnostic centers.",
-    image: "/assets/work-gangamala.jpg",
-    mobileImage: "/assets/work-gangamala-mobile.jpg",
+    image: "/assets/work-gangamala.webp",
+    mobileImage: "/assets/work-gangamala-mobile.webp",
     service: "Hotel / Clinic Site",
     features: [
       "Specialist OPD & Doctors Directory",
@@ -295,8 +295,8 @@ export const PROJECTS: ProjectCase[] = [
       "Designed a responsive school demo with About, Services, Campus, Updates, Contact pages, and an Apply Now CTA.",
     outcome:
       "Interactive demo ready to tailor for Montessori schools and academies.",
-    image: "/assets/work-cpmsurkhet.jpg",
-    mobileImage: "/assets/work-cpmsurkhet-mobile.jpg",
+    image: "/assets/work-cpmsurkhet.webp",
+    mobileImage: "/assets/work-cpmsurkhet-mobile.webp",
     service: "Business Website",
     features: [
       "Montessori Services & Brochure View",
@@ -324,8 +324,8 @@ export const PROJECTS: ProjectCase[] = [
       "Created a dark-contrast storefront demo with Shop, Services, Repair Counter overview, WhatsApp chat, Call buttons, and Google Maps.",
     outcome:
       "Interactive demo ready to customize for mobile shops, electronics stores, and repair centers.",
-    image: "/assets/work-ali-mobile.jpg",
-    mobileImage: "/assets/work-ali-mobile-mobile.jpg",
+    image: "/assets/work-ali-mobile.webp",
+    mobileImage: "/assets/work-ali-mobile-mobile.webp",
     service: "Online Store",
     features: [
       "Smartphone Shop & Top Brands Showcase",
@@ -353,8 +353,8 @@ export const PROJECTS: ProjectCase[] = [
       "Built a full-bleed editorial hospitality demo with Rooms, Facilities, Experiences, Gallery, Contact pages, and direct phone access.",
     outcome:
       "Interactive demo ready to adapt for hotels, resorts, and homestays.",
-    image: "/assets/work-himchuli.jpg",
-    mobileImage: "/assets/work-himchuli-mobile.jpg",
+    image: "/assets/work-himchuli.webp",
+    mobileImage: "/assets/work-himchuli-mobile.webp",
     service: "Hotel / Clinic Site",
     features: [
       "Rooms, Facilities & Photo Gallery",
@@ -382,8 +382,8 @@ export const PROJECTS: ProjectCase[] = [
       "Designed a black-and-gold editorial demo with Services, Academy, Gallery, Before & After work, Directions, Call, and appointment booking.",
     outcome:
       "Interactive demo ready to customize for salons, spas, and training academies.",
-    image: "/assets/work-g2royal.jpg",
-    mobileImage: "/assets/work-g2royal-mobile.jpg",
+    image: "/assets/work-g2royal.webp",
+    mobileImage: "/assets/work-g2royal-mobile.webp",
     service: "Business Website",
     features: [
       "Salon Services & Before/After Gallery",
@@ -433,7 +433,7 @@ export const CLIENT_FOCUS_TABS: ClientFocusItem[] = [
     ctaLabel: "Build My Travel Website",
     servicePick: "Business Website",
     timeline: "Launch in 10–14 days",
-    image: "/assets/work-ambikeshori.jpg",
+    image: "/assets/work-ambikeshori.webp",
     badge: "Live Travel UI",
     mockName: "Ambikeshori & BMW Travels",
     mockSub: "Packages · Multi-Currency · WhatsApp",
@@ -452,7 +452,7 @@ export const CLIENT_FOCUS_TABS: ClientFocusItem[] = [
     ctaLabel: "Build My Online Store",
     servicePick: "Online Store",
     timeline: "Launch in 2–3 weeks",
-    image: "/assets/work-banau.jpg",
+    image: "/assets/work-banau.webp",
     badge: "Live E-Commerce",
     mockName: "BANAU Online Store",
     mockSub: "Catalog · Search · Cart & Checkout",
@@ -471,7 +471,7 @@ export const CLIENT_FOCUS_TABS: ClientFocusItem[] = [
     ctaLabel: "Build My Clinic Website",
     servicePick: "Hotel / Clinic Site",
     timeline: "Launch in 10–14 days",
-    image: "/assets/work-bheri-dental.jpg",
+    image: "/assets/work-bheri-dental.webp",
     badge: "7-Page Clinic UI",
     mockName: "Bheri Dental Clinic",
     mockSub: "12 Services · Quick Book · Google Maps",
@@ -490,7 +490,7 @@ export const CLIENT_FOCUS_TABS: ClientFocusItem[] = [
     ctaLabel: "Build Institutional Portal",
     servicePick: "Business Website",
     timeline: "Launch in 2–3 weeks",
-    image: "/assets/work-bee-group.jpg",
+    image: "/assets/work-bee-group.webp",
     badge: "EN / नेपाली Portal",
     mockName: "BEE Group Nepal",
     mockSub: "Projects · Notices · Reports Hub",
@@ -509,7 +509,7 @@ export const CLIENT_FOCUS_TABS: ClientFocusItem[] = [
     ctaLabel: "Build My Business Website",
     servicePick: "Hotel / Clinic Site",
     timeline: "Launch in 7–14 days",
-    image: "/assets/work-bmw.jpg",
+    image: "/assets/work-bmw.webp",
     badge: "Direct Inquiries",
     mockName: "Your Business Courtyard",
     mockSub: "Gallery · Services · Google Maps",

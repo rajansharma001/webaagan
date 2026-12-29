@@ -34,7 +34,16 @@ export function ContactShell({
   const [statusMsg, setStatusMsg] = useState("");
 
   useEffect(() => {
-    if (selectedService) setService(selectedService);
+    if (selectedService) {
+      setService(selectedService);
+      return;
+    }
+    try {
+      const qs = new URLSearchParams(window.location.search).get("service");
+      if (qs) setService(qs);
+    } catch {
+      // ignore URL parse errors
+    }
   }, [selectedService]);
 
   const handleCopyEmail = async () => {
@@ -135,8 +144,8 @@ export function ContactShell({
               </svg>
             </span>
             <div>
-              <span className="nr-label">Office Location</span>
-              <strong>{BRAND.location}</strong>
+              <span className="nr-label">Location</span>
+              <strong>Based in {BRAND.location}</strong>
             </div>
           </div>
         </div>

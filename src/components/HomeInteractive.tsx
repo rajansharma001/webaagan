@@ -138,13 +138,22 @@ export function HomeInteractive() {
                     className="deck-img-fade"
                     src={currentDeck.image}
                     alt={`${currentDeck.title} website preview`}
+                    width={960}
+                    height={600}
                     loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
                   />
                   <div className="deck-scrim" />
 
                   <div className="deck-caption">
                     <div className="deck-caption-left">
-                      <strong>{currentDeck.title}</strong>
+                      <div className="deck-title-row">
+                        <strong>{currentDeck.title}</strong>
+                        <span className={`deck-status-badge ${currentDeck.filterKey === "live" ? "is-live" : "is-demo"}`}>
+                          {currentDeck.filterKey === "live" ? "Live" : "Demo"}
+                        </span>
+                      </div>
                       <span className="notranslate">{currentDeck.url}</span>
                     </div>
                     <button
@@ -287,7 +296,6 @@ export function HomeInteractive() {
                 className="project-card project-card-clean"
                 tabIndex={0}
                 role="button"
-                aria-label={`Inspect ${proj.title}`}
                 onClick={() => setModalProj(proj)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -297,12 +305,24 @@ export function HomeInteractive() {
                 }}
               >
                 <div className="proj-media">
-                  <img src={proj.image} alt={`${proj.title} website preview`} />
+                  <img
+                    src={proj.image}
+                    alt={`${proj.title} website preview`}
+                    width={960}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
 
                 <div className="proj-body proj-body-clean">
                   <div className="proj-info">
-                    <h3>{proj.title}</h3>
+                    <div className="proj-title-row">
+                      <h3>{proj.title}</h3>
+                      <span className={`proj-status-badge ${proj.filterKey === "live" ? "is-live" : "is-demo"}`}>
+                        {proj.filterKey === "live" ? "Live" : "Demo"}
+                      </span>
+                    </div>
                     <span className="proj-domain notranslate">{proj.url}</span>
                   </div>
                   <span className="proj-arrow" aria-hidden="true">

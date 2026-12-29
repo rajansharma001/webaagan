@@ -1,7 +1,6 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import Script from "next/script";
 
 export type Lang = "en" | "np";
 
@@ -42,13 +41,38 @@ function setGoogleTranslateCookie(targetLang: "en" | "ne") {
       ? `; max-age=${60 * 60 * 24 * 30}`
       : "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
 
-  document.cookie = `googtrans=${val}; path=/${expires}`;
+  document.cookie = `googtrans=${val}; path=/${expires}; SameSite=Lax`;
   if (host && host !== "localhost" && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
-    document.cookie = `googtrans=${val}; path=/; domain=.${host}${expires}`;
+    document.cookie = `googtrans=${val}; path=/; domain=.${host}${expires}; SameSite=Lax`;
   }
 }
 
-function triggerGoogleCombo(targetLang: "en" | "ne", retries = 12) {
+function loadGoogleTranslateScript() {
+  if (typeof document === "undefined") return;
+  if (document.getElementById("gt-script-loader")) return;
+
+  window.googleTranslateElementInit = () => {
+    if (!window.google?.translate?.TranslateElement) return;
+    const mount = document.getElementById("google_translate_element");
+    if (!mount || mount.childElementCount > 0) return;
+    new window.google.translate.TranslateElement(
+      {
+        pageLanguage: "en",
+        includedLanguages: "en,ne",
+        autoDisplay: false,
+      },
+      "google_translate_element"
+    );
+  };
+
+  const s = document.createElement("script");
+  s.id = "gt-script-loader";
+  s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+  s.async = true;
+  document.body.appendChild(s);
+}
+
+function triggerGoogleCombo(targetLang: "en" | "ne", retries = 18) {
   if (typeof document === "undefined") return;
   const combo = document.querySelector<HTMLSelectElement>(".goog-te-combo");
   if (combo) {
@@ -76,27 +100,15 @@ function readInitialLang(): Lang {
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
+  // Only load Google Translate on initial load if visitor explicitly saved Nepali
   useEffect(() => {
-    window.googleTranslateElementInit = () => {
-      if (!window.google?.translate?.TranslateElement) return;
-      const mount = document.getElementById("google_translate_element");
-      if (!mount || mount.childElementCount > 0) return;
-      new window.google.translate.TranslateElement(
-        {
-          pageLanguage: "en",
-          includedLanguages: "en,ne",
-          autoDisplay: false,
-        },
-        "google_translate_element"
-      );
-    };
-
     const initial = readInitialLang();
-    setLangState(initial);
-    document.documentElement.dataset.lang = initial;
     if (initial === "np") {
+      setLangState("np");
+      document.documentElement.dataset.lang = "np";
       setGoogleTranslateCookie("ne");
-      triggerGoogleCombo("ne", 16);
+      loadGoogleTranslateScript();
+      triggerGoogleCombo("ne", 20);
     }
   }, []);
 
@@ -113,16 +125,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
     if (next === "np") {
       setGoogleTranslateCookie("ne");
-      triggerGoogleCombo("ne", 14);
+      loadGoogleTranslateScript();
+      triggerGoogleCombo("ne", 20);
     } else {
       setGoogleTranslateCookie("en");
-      // Reset back to crisp original English cleanly
       const combo = document.querySelector<HTMLSelectElement>(".goog-te-combo");
       if (combo) {
         combo.value = "en";
         combo.dispatchEvent(new Event("change", { bubbles: true }));
       }
-      // If Google Translate wrapped text nodes in <font>, a clean reload guarantees 100% original English
       if (document.documentElement.classList.contains("translated-ltr")) {
         window.location.reload();
       }
@@ -135,10 +146,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         id="google_translate_element"
         className="gt-hidden-mount notranslate"
         aria-hidden="true"
-      />
-      <Script
-        src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-        strategy="afterInteractive"
       />
       {children}
     </LanguageContext.Provider>

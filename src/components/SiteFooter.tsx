@@ -55,7 +55,7 @@ export function SiteFooter() {
         <div className="wf-minimal-brand">
           <Link className="wf-logo-lockup notranslate" href="/">
             <span className="wf-logo-tile">
-              <img src="/assets/logo-icon.png" alt="WebAagan logo" />
+              <img src="/assets/logo-icon.webp" alt="WebAagan logo" width={34} height={34} loading="lazy" decoding="async" />
             </span>
             <div>
               <span className="wf-brand-name">

@@ -1,17 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BRAND, buildWhatsAppUrl } from "@/data/webaagan";
+import { BRAND, NPR_PACKAGES, buildWhatsAppUrl } from "@/data/webaagan";
 import { ServicesPackagesClient } from "@/components/ServicesPackagesClient";
 
 export const metadata: Metadata = {
   title: "Services & Pricing (NPR / USD)",
   description:
     "WebAagan web design packages in NPR (From Rs. 14,999, Rs. 29,999, Rs. 39,999) and competitive USD ($199, $349, $499) for international clients — with 1st-yr domain & hosting, SEO, Google Maps & custom Linktree.",
+  alternates: {
+    canonical: "/services",
+  },
 };
 
 export default function ServicesPage() {
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "WebAagan Website Packages",
+    url: "https://webaagan.com/services",
+    itemListElement: NPR_PACKAGES.map((pkg, idx) => ({
+      "@type": "Offer",
+      position: idx + 1,
+      name: pkg.title,
+      description: pkg.summary,
+      priceCurrency: "NPR",
+      price: pkg.key === "starter" ? "14999" : pkg.key === "growth" ? "29999" : "39999",
+      availability: "https://schema.org/InStock",
+      url: "https://webaagan.com/services#packages",
+    })),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       <section className="page-hero">
         <div className="container">
           <div className="page-hero-row">
@@ -29,6 +53,7 @@ export default function ServicesPage() {
 
       <section className="section section-cream-alt" id="packages">
         <div className="container">
+          <h2 className="sr-only">Website Packages &amp; Pricing</h2>
           <ServicesPackagesClient />
         </div>
       </section>

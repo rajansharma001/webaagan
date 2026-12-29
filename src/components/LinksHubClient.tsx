@@ -170,7 +170,7 @@ export function LinksHubClient() {
         {/* Centered Profile Header */}
         <header className="lt-profile">
           <div className="lt-avatar">
-            <img src="/assets/logo-icon.png" alt="WebAagan logo" />
+            <img src="/assets/logo-icon.webp" alt="WebAagan logo" width={52} height={52} decoding="async" />
           </div>
 
           <h1 className="lt-title notranslate">

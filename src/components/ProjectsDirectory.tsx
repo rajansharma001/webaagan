@@ -42,14 +42,14 @@ export function ProjectsDirectory() {
 
       <section className="section section-cream-alt" id="projects-list">
         <div className="container">
+          <h2 className="sr-only">Portfolio &amp; Demo Showcase</h2>
           <div className="projects-grid-six">
-            {visibleProjects.map((proj) => (
+            {visibleProjects.map((proj, idx) => (
               <article
                 key={proj.slug}
                 className="project-card project-card-clean"
                 tabIndex={0}
                 role="button"
-                aria-label={`Inspect ${proj.title}`}
                 onClick={() => setModalProj(proj)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -59,11 +59,24 @@ export function ProjectsDirectory() {
                 }}
               >
                 <div className="proj-media">
-                  <img src={proj.image} alt={proj.title} loading="lazy" />
+                  <img
+                    src={proj.image}
+                    alt={`${proj.title} website preview`}
+                    width={960}
+                    height={600}
+                    loading={idx < 2 ? "eager" : "lazy"}
+                    fetchPriority={idx === 0 ? "high" : undefined}
+                    decoding={idx === 0 ? "sync" : "async"}
+                  />
                 </div>
                 <div className="proj-body proj-body-clean">
                   <div className="proj-info">
-                    <h3>{proj.title}</h3>
+                    <div className="proj-title-row">
+                      <h3>{proj.title}</h3>
+                      <span className={`proj-status-badge ${proj.filterKey === "live" ? "is-live" : "is-demo"}`}>
+                        {proj.filterKey === "live" ? "Live" : "Demo"}
+                      </span>
+                    </div>
                     <span className="proj-domain notranslate">{proj.url}</span>
                   </div>
                   <span className="proj-arrow" aria-hidden="true">

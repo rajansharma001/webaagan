@@ -3595,17 +3595,20 @@ a.navy-row:hover {
   justify-content: center;
 }
 
-/* Compact Collapsible FAQ Accordion */
+/* Compact Collapsible FAQ Accordion — Centered 1 Column */
+.faq-head-centered {
+  justify-content: center;
+  text-align: center;
+}
+.faq-head-centered .kicker {
+  margin-inline: auto;
+}
 .faq-acc-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
-}
-@media (min-width: 768px) {
-  .faq-acc-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
+  max-width: 760px;
+  margin-inline: auto;
 }
 .faq-acc-item {
   background: var(--surface);
@@ -6501,6 +6504,65 @@ font {
   background: var(--cream-alt);
   border: 1px solid var(--border-strong);
   color: var(--navy);
+}
+
+/* Inline Live / Demo status badges on project cards & hero deck */
+.proj-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.proj-status-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 5px;
+  line-height: 1.35;
+  flex-shrink: 0;
+}
+.proj-status-badge.is-live {
+  background: #006B4B;
+  color: #ffffff;
+}
+.proj-status-badge.is-demo {
+  background: #eef2f6;
+  border: 1px solid rgba(13, 44, 84, 0.16);
+  color: #0d2c54;
+}
+.deck-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.deck-caption-left .deck-status-badge,
+.deck-status-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 5px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+.deck-caption-left .deck-status-badge.is-live,
+.deck-status-badge.is-live {
+  background: #006B4B;
+  color: #ffffff;
+}
+.deck-caption-left .deck-status-badge.is-demo,
+.deck-status-badge.is-demo {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
 }
 
 .proj-pagination {

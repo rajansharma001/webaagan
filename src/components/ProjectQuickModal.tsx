@@ -38,7 +38,7 @@ export function ProjectQuickModal({
     >
       <div className="modal-box" onClick={(e) => e.stopPropagation()}>
         <div className="modal-media">
-          <img src={project.image} alt={project.title} />
+          <img src={project.image} alt={`${project.title} website preview`} width={960} height={600} decoding="async" />
           <button
             className="modal-close"
             type="button"

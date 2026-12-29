@@ -5,7 +5,10 @@ import { BRAND } from "@/data/webaagan";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "WebAagan is a Kohalpur web studio serving Banke, Bardiya, Surkhet, all of Nepal, and international clients with fast 90+ PageSpeed websites.",
+    "WebAagan is a Kohalpur web studio serving Banke, Bardiya, Surkhet, all of Nepal, and international clients with fast mobile-first websites.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {
@@ -69,7 +72,7 @@ export default function AboutPage() {
               <span className="cfj-num">01</span>
               <h3>Message or Call</h3>
               <p>
-                Share your business type, services, and photos on WhatsApp ({BRAND.phoneDisplay}) or meet us in Kohalpur.
+                Share your business type, services, and photos on WhatsApp ({BRAND.phoneDisplay}) or call directly.
               </p>
             </div>
             <div className="step-box">

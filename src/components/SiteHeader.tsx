@@ -29,9 +29,9 @@ export function SiteHeader() {
   return (
     <header className="site-header" id="site-header">
       <div className="container header-inner">
-        <Link className="brand notranslate" href="/" aria-label="WebAagan Home">
+        <Link className="brand notranslate" href="/">
           <span className="brand-logo-wrap">
-            <img src="/assets/logo-icon.png" alt="WebAagan logo" />
+            <img src="/assets/logo-icon.webp" alt="" width={30} height={30} decoding="async" />
           </span>
           <div className="brand-wordmark">
             <span className="brand-name">

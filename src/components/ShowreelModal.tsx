@@ -49,7 +49,8 @@ export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
         <div className="reel-video-wrap">
           <video
             src="/assets/webaagan-showreel.mp4"
-            poster="/assets/showreel-poster.jpg"
+            poster="/assets/showreel-poster.webp"
+            preload="none"
             controls
             autoPlay
             playsInline

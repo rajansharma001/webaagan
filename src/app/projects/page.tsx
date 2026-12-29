@@ -4,7 +4,10 @@ import { ProjectsDirectory } from "@/components/ProjectsDirectory";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Browse real websites built by WebAagan — Ambikeshori Travels, BANAU Store, Best Mid West Tours, Bheri Dental Clinic, and BEE Group Nepal.",
+    "Browse 12 live client websites and interactive industry demos built by WebAagan — travel agencies, online stores, clinics, schools, colleges, NGOs, restaurants, and local businesses.",
+  alternates: {
+    canonical: "/projects",
+  },
 };
 
 export default function ProjectsPage() {
