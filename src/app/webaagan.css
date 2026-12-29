@@ -3093,9 +3093,9 @@ a.navy-row:hover {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: max(12px, env(safe-area-inset-bottom));
   z-index: 840;
-  padding: 0;
+  padding: 0 12px;
   pointer-events: none;
   display: flex;
   justify-content: center;
@@ -5028,14 +5028,15 @@ html[data-lang="np"] h2 em {
   }
   .mobile-island {
     width: 100% !important;
-    max-width: 100% !important;
-    border-radius: 14px 14px 0 0 !important;
-    background: var(--navy-deep) !important;
-    border: 0 !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
-    padding: 6px 6px max(8px, env(safe-area-inset-bottom)) !important;
-    grid-template-columns: 1fr 1fr 74px 1fr 1fr !important;
-    box-shadow: 0 -8px 28px rgba(9, 30, 58, 0.28) !important;
+    max-width: 420px !important;
+    border-radius: var(--radius-md) !important;
+    background: rgba(9, 30, 58, 0.96) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    padding: 6px 6px !important;
+    grid-template-columns: 1fr 1fr 70px 1fr 1fr !important;
+    box-shadow: 0 14px 36px rgba(9, 30, 58, 0.34), 0 2px 8px rgba(9, 30, 58, 0.18) !important;
   }
   .mi-item {
     color: #cbd5e1 !important;
@@ -5043,21 +5044,21 @@ html[data-lang="np"] h2 em {
   }
   .mi-item.is-active {
     color: #ffffff !important;
-    background: transparent !important;
+    background: rgba(255, 255, 255, 0.12) !important;
   }
   .mi-wa-fab {
-    width: 64px !important;
-    height: 64px !important;
+    width: 62px !important;
+    height: 62px !important;
     padding: 0 !important;
-    margin: -28px auto 0 !important;
+    margin: -24px auto -4px !important;
     border-radius: 50% !important;
     background: linear-gradient(135deg, #0b6e4f 0%, #10956a 100%) !important;
     color: #ffffff !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    border: 2px solid rgba(255, 255, 255, 0.22) !important;
-    box-shadow: 0 10px 24px rgba(11, 110, 79, 0.48), 0 4px 10px rgba(9, 30, 58, 0.35) !important;
+    border: 2px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: 0 10px 24px rgba(11, 110, 79, 0.48), 0 4px 10px rgba(9, 30, 58, 0.32) !important;
     justify-self: center;
   }
   .mi-wa-pulse {
@@ -5559,9 +5560,9 @@ font {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .addons-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .addon-card {

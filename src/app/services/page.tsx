@@ -6,7 +6,7 @@ import { ServicesBento } from "@/components/ServicesBento";
 export const metadata: Metadata = {
   title: "Services & NPR Pricing",
   description:
-    "WebAagan web design packages starting from Rs. 14,999 (4–7 pages Template WordPress), Rs. 29,999 (8–14 pages Custom WordPress) & Rs. 39,999 (WooCommerce / Next.js) — with 1st-yr domain & hosting, 90+ PageSpeed, SEO, EN/NP & Linktree. International projects quoted in USD.",
+    "WebAagan web design packages starting from Rs. 14,999 (4–7 pages Template WordPress), Rs. 29,999 (8–14 pages Custom WordPress, 90+ PageSpeed) & Rs. 39,999 (WooCommerce / Next.js) — with 1st-yr domain & hosting, SEO, Google Maps & Linktree. International projects quoted in USD.",
 };
 
 export default function ServicesPage() {
@@ -104,7 +104,7 @@ export default function ServicesPage() {
               ))}
             </div>
             <p className="pricing-footnote">
-              1st-year domain &amp; shared hosting included in every package. Standard annual renewal applies from Year 2 (typically Rs. 4,000&ndash;6,000/yr). International clients are quoted in USD.
+              1st-year domain &amp; shared hosting included in every package. Standard annual renewal applies from Year 2 (typically Rs. 6,000&ndash;10,000/yr). International clients are quoted in USD.
             </p>
           </div>
         </div>

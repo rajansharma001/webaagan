@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     template: "%s — WebAagan",
   },
   description:
-    "WebAagan builds fast, 90+ PageSpeed mobile-first websites starting from Rs. 14,999 — including 1st-year domain & hosting, Google Search Console, SEO, Google Maps, EN/NP bilingual & custom Linktree. Based in Kohalpur serving Banke, Bardiya, Surkhet, all Nepal & international clients.",
+    "WebAagan builds fast mobile-first websites starting from Rs. 14,999 — including 1st-year domain & hosting, Google Search Console, SEO, Google Maps & custom Linktree (plus 90+ PageSpeed on custom builds). Based in Kohalpur serving Banke, Bardiya, Surkhet, all Nepal & international clients.",
   keywords: [
     "WebAagan",
     "website design Kohalpur",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "WebAagan — Websites for Business (From Rs. 14,999)",
     description:
-      "Fast 90+ PageSpeed websites with Domain, Hosting, Google Maps, SEO, EN/नेपाली & WhatsApp — crafted in Kohalpur for Banke, Bardiya, Surkhet, all Nepal & international clients.",
+      "Fast mobile-first websites with Domain, Hosting, Google Maps, SEO & WhatsApp — crafted in Kohalpur for Banke, Bardiya, Surkhet, all Nepal & international clients.",
     type: "website",
     siteName: "WebAagan",
     images: [
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WebAagan — Websites for Business",
     description:
-      "Mobile-first 90+ PageSpeed websites starting from Rs. 14,999 with Domain, Hosting, SEO, Google Maps & WhatsApp.",
+      "Mobile-first websites starting from Rs. 14,999 with Domain, Hosting, SEO, Google Maps & WhatsApp.",
     images: ["/assets/og-share.jpg"],
   },
 };

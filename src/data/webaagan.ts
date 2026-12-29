@@ -389,7 +389,7 @@ export const NPR_PACKAGES = [
     features: [
       "4–7 pages built on a clean WordPress template theme",
       "1st-year domain & shared hosting included (renewal Yr 2+)",
-      "Mobile-first setup tuned for 90+ PageSpeed",
+      "Mobile-first responsive layout & clean speed setup",
       "Google Search Console & basic SEO setup",
       "Google Maps pin + 1-tap WhatsApp & call",
       "Custom branded Link-in-Bio (Linktree) & SSL",
@@ -432,7 +432,7 @@ export const NPR_PACKAGES = [
       "Product catalog, smart search & easy admin updates",
       "Cash-on-Delivery & WhatsApp / email order alerts",
       "EN / नेपाली bilingual, 90+ PageSpeed, SEO & Linktree",
-      "Payment gateways & full-stack apps quoted as add-ons",
+      "Payment gateways & full-stack apps quoted separately",
     ],
     cta: "Choose Store / Custom",
     serviceQuery: "Online Store",
@@ -442,18 +442,13 @@ export const NPR_PACKAGES = [
 export const PACKAGE_ADDONS = [
   {
     title: "Online Payment Gateway",
-    price: "+ Rs. 6,000–10,000",
-    desc: "eSewa, Khalti, Fonepay or international card / Stripe checkout integration.",
+    price: "From Rs. 15,000+",
+    desc: "eSewa, Khalti, Fonepay or card gateway integration (excludes bank/provider merchant fees & requires PAN/VAT registration).",
   },
   {
     title: "Full-Stack Custom Web App",
     price: "From Rs. 55,000+",
     desc: "Custom Next.js, React & Node.js backend with database, auth & admin dashboard.",
-  },
-  {
-    title: "60s Promo Demo Video",
-    price: "+ Rs. 5,000–8,000",
-    desc: "Nepali or English launch reel formatted for Facebook, TikTok, Reels & YouTube.",
   },
   {
     title: "Monthly Care Plan",
@@ -465,11 +460,11 @@ export const PACKAGE_ADDONS = [
 export const FAQS = [
   {
     q: "What is included in the Rs. 14,999 Starter package?",
-    a: "4–7 pages built on a clean WordPress template theme, 1st-year domain & shared hosting (annual renewal applies from Year 2), 90+ PageSpeed setup, Google Search Console & basic SEO, Google Maps pin, 1-tap WhatsApp/call buttons, SSL, and a custom branded Link-in-Bio (Linktree).",
+    a: "4–7 pages built on a clean WordPress template theme, 1st-year domain & shared hosting (annual renewal applies from Year 2), mobile-first responsive design, Google Search Console & basic SEO, Google Maps pin, 1-tap WhatsApp/call buttons, SSL, and a custom branded Link-in-Bio (Linktree).",
   },
   {
     q: "Is online payment integration included in Rs. 39,999?",
-    a: "The Rs. 39,999 E-Commerce / Custom package covers a Custom WordPress / WooCommerce store or Next.js frontend site with Cash-on-Delivery and WhatsApp/email order alerts. Online payment gateways (eSewa, Khalti, Fonepay, Stripe) are +Rs. 6,000–10,000, and full-stack Next.js/React/Node.js custom apps start from Rs. 55,000+.",
+    a: "The Rs. 39,999 E-Commerce / Custom package covers a Custom WordPress / WooCommerce store or Next.js frontend site with Cash-on-Delivery and WhatsApp/email order alerts. Online payment gateways (eSewa, Khalti, Fonepay, cards) start from Rs. 15,000+ (excluding bank/provider merchant fees), and full-stack Next.js/React/Node.js custom apps start from Rs. 55,000+.",
   },
   {
     q: "Do you work with international clients as well as local Nepali businesses?",
@@ -477,6 +472,6 @@ export const FAQS = [
   },
   {
     q: "What happens after the 1st year for domain & hosting?",
-    a: "1st-year domain and hosting are included in every package. From Year 2 onward, standard annual domain & hosting renewal applies (typically Rs. 4,000–6,000/yr), with optional monthly care plans if you want ongoing updates.",
+    a: "1st-year domain and hosting are included in every package. From Year 2 onward, standard annual domain & hosting renewal applies (typically Rs. 6,000–10,000/yr), with optional monthly care plans if you want ongoing updates.",
   },
 ] as const;

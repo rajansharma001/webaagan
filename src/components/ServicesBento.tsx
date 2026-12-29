@@ -15,7 +15,7 @@ const SERVICE_CARDS = [
     price: "From Rs. 14,999",
     desc: "Complete websites for businesses in Banke, Bardiya, Surkhet, across Nepal & worldwide — with domain, hosting & custom Linktree.",
     points: [
-      "Domain, fast hosting & 90+ PageSpeed",
+      "Domain, fast hosting & mobile-first layout",
       "EN / नेपाली bilingual & custom Link-in-Bio",
       "Direct 1-tap WhatsApp & call buttons",
     ],
@@ -38,7 +38,7 @@ const SERVICE_CARDS = [
     points: [
       "Google Search Console & basic SEO setup",
       "Google Maps pin & business verification",
-      "90+ PageSpeed optimization on 4G",
+      "90+ PageSpeed on Custom & Next.js builds",
     ],
     cta: "Get Found Locally",
     featured: false,
