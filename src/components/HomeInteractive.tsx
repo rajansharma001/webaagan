@@ -5,11 +5,11 @@ import Link from "next/link";
 import {
   PROJECTS,
   ProjectCase,
-  buildWhatsAppUrl,
 } from "@/data/webaagan";
 import { ServicesBento } from "./ServicesBento";
 import { ContactShell } from "./ContactShell";
 import { ShowreelModal } from "./ShowreelModal";
+import { ProjectQuickModal } from "./ProjectQuickModal";
 import { COPY } from "./LanguageContext";
 import { useCurrency } from "./CurrencyContext";
 import { trackEvent } from "./AnalyticsScripts";
@@ -347,76 +347,11 @@ export function HomeInteractive() {
           ========================================================= */}
       <ShowreelModal open={reelOpen} onClose={() => setReelOpen(false)} />
 
-      {modalProj && (
-        <div
-          className="project-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-title"
-          onClick={() => setModalProj(null)}
-        >
-          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-media">
-              <img src={modalProj.image} alt={modalProj.title} />
-              <button
-                className="modal-close"
-                type="button"
-                aria-label="Close project preview"
-                onClick={() => setModalProj(null)}
-              >
-                <svg className="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
-                </svg>
-              </button>
-            </div>
-            <div className="modal-body">
-              <span className="modal-domain-label notranslate">{modalProj.url}</span>
-              <h3 id="modal-title">{modalProj.title}</h3>
-              <p>{modalProj.summary}</p>
-              <ul className="modal-features">
-                {modalProj.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              <div className="modal-actions">
-                {modalProj.liveUrl ? (
-                  <a
-                    className="btn btn-primary btn-block"
-                    href={modalProj.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Visit {modalProj.url} ↗
-                  </a>
-                ) : (
-                  <a
-                    className="btn btn-emerald btn-block"
-                    href={buildWhatsAppUrl(
-                      `Namaste WebAagan! I saw ${modalProj.title} and want a similar website for my business.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Ask on WhatsApp &rarr;
-                  </a>
-                )}
-                <button
-                  type="button"
-                  className="btn btn-outline btn-block"
-                  onClick={() => {
-                    const svc = modalProj.service;
-                    setModalProj(null);
-                    jumpToContactWithService(svc);
-                  }}
-                >
-                  Build Something Similar
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <ProjectQuickModal
+        project={modalProj}
+        onClose={() => setModalProj(null)}
+        onRequestSimilar={jumpToContactWithService}
+      />
     </>
   );
 }

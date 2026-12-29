@@ -1,10 +1,28 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { PROJECTS, buildWhatsAppUrl } from "@/data/webaagan";
+import { PROJECTS, ProjectCase, buildWhatsAppUrl } from "@/data/webaagan";
+import { ProjectQuickModal } from "./ProjectQuickModal";
+
+const PER_PAGE = 9;
 
 export function ProjectsDirectory() {
+  const [page, setPage] = useState(1);
+  const [modalProj, setModalProj] = useState<ProjectCase | null>(null);
+
+  const totalPages = Math.max(1, Math.ceil(PROJECTS.length / PER_PAGE));
+  const startIdx = (page - 1) * PER_PAGE;
+  const visibleProjects = PROJECTS.slice(startIdx, startIdx + PER_PAGE);
+  const endIdx = Math.min(startIdx + visibleProjects.length, PROJECTS.length);
+
+  const goToPage = (next: number) => {
+    const clamped = Math.min(Math.max(1, next), totalPages);
+    setPage(clamped);
+    const el = document.getElementById("projects-list");
+    el?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <>
       <section className="page-hero">
@@ -15,23 +33,30 @@ export function ProjectsDirectory() {
                 Selected <em>Projects.</em>
               </h1>
               <p className="page-lead">
-                Real websites built for Nepali businesses.
+                Live client websites and interactive industry demos built by WebAagan.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section section-cream-alt">
+      <section className="section section-cream-alt" id="projects-list">
         <div className="container">
           <div className="projects-grid-six">
-            {PROJECTS.map((proj) => (
-              <Link
+            {visibleProjects.map((proj) => (
+              <article
                 key={proj.slug}
                 className="project-card project-card-clean"
-                href={proj.liveUrl ?? `/projects/${proj.slug}`}
-                target={proj.liveUrl ? "_blank" : undefined}
-                rel={proj.liveUrl ? "noopener noreferrer" : undefined}
+                tabIndex={0}
+                role="button"
+                aria-label={`Inspect ${proj.title}`}
+                onClick={() => setModalProj(proj)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setModalProj(proj);
+                  }
+                }}
               >
                 <div className="proj-media">
                   <img src={proj.image} alt={proj.title} loading="lazy" />
@@ -39,7 +64,7 @@ export function ProjectsDirectory() {
                 <div className="proj-body proj-body-clean">
                   <div className="proj-info">
                     <h3>{proj.title}</h3>
-                    <span className="proj-domain">{proj.url}</span>
+                    <span className="proj-domain notranslate">{proj.url}</span>
                   </div>
                   <span className="proj-arrow" aria-hidden="true">
                     <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -48,9 +73,46 @@ export function ProjectsDirectory() {
                     </svg>
                   </span>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
+
+          {totalPages > 1 && (
+            <nav className="proj-pagination" aria-label="Projects pagination">
+              <span className="pp-meta">
+                Showing {startIdx + 1}&ndash;{endIdx} of {PROJECTS.length}
+              </span>
+              <div className="pp-controls">
+                <button
+                  type="button"
+                  className="pp-btn"
+                  disabled={page === 1}
+                  onClick={() => goToPage(page - 1)}
+                >
+                  &larr; Prev
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    className={`pp-btn pp-num ${p === page ? "is-active" : ""}`}
+                    aria-current={p === page ? "page" : undefined}
+                    onClick={() => goToPage(p)}
+                  >
+                    {p}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="pp-btn"
+                  disabled={page === totalPages}
+                  onClick={() => goToPage(page + 1)}
+                >
+                  Next &rarr;
+                </button>
+              </div>
+            </nav>
+          )}
         </div>
       </section>
 
@@ -77,6 +139,11 @@ export function ProjectsDirectory() {
           </div>
         </div>
       </section>
+
+      <ProjectQuickModal
+        project={modalProj}
+        onClose={() => setModalProj(null)}
+      />
     </>
   );
 }
