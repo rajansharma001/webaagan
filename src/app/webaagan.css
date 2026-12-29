@@ -6469,3 +6469,14 @@ font {
   font-weight: 700;
   color: var(--navy);
 }
+
+/* 15. Cinema-Sized Desktop Showreel Popup (Overrides 560px Project Modal Cap) */
+.project-modal-backdrop .reel-modal-box {
+  max-width: 94vw !important;
+  max-height: 92vh !important;
+}
+@media (min-width: 900px) {
+  .project-modal-backdrop .reel-modal-box {
+    max-width: min(86vw, 1040px) !important;
+  }
+}
