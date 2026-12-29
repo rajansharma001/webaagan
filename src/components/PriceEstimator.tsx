@@ -6,80 +6,46 @@ import { trackEvent } from "./AnalyticsScripts";
 
 interface SiteType {
   id: string;
-  nameEn: string;
-  nameNp: string;
+  name: string;
   base: number;
-  daysEn: string;
-  daysNp: string;
+  days: string;
 }
 
 const SITE_TYPES: SiteType[] = [
-  {
-    id: "starter",
-    nameEn: "Starter Business Site",
-    nameNp: "स्टार्टर बिजनेस साइट",
-    base: 14999,
-    daysEn: "7–10 days",
-    daysNp: "७–१० दिन",
-  },
-  {
-    id: "growth",
-    nameEn: "Multi-Page Growth Site",
-    nameNp: "मल्टी-पेज ग्रोथ साइट",
-    base: 29999,
-    daysEn: "10–14 days",
-    daysNp: "१०–१४ दिन",
-  },
-  {
-    id: "portal",
-    nameEn: "NGO / School Portal",
-    nameNp: "NGO / स्कुल पोर्टल",
-    base: 39999,
-    daysEn: "2–3 weeks",
-    daysNp: "२–३ हप्ता",
-  },
-  {
-    id: "store",
-    nameEn: "Online E-Commerce Store",
-    nameNp: "अनलाइन इ-कमर्स स्टोर",
-    base: 49999,
-    daysEn: "2–3 weeks",
-    daysNp: "२–३ हप्ता",
-  },
+  { id: "starter", name: "Starter Business Site", base: 19999, days: "7–10 days" },
+  { id: "growth", name: "Multi-Page Growth Site", base: 29999, days: "10–14 days" },
+  { id: "store", name: "Online Store / Portal", base: 39999, days: "2–3 weeks" },
+  { id: "custom", name: "Custom Web Application", base: 54999, days: "3–4 weeks" },
 ];
 
 interface Addon {
   id: string;
-  labelEn: string;
-  labelNp: string;
+  label: string;
   price: number;
   includedFree?: boolean;
 }
 
 const ADDONS: Addon[] = [
   {
-    id: "maps_wa",
-    labelEn: "Google Maps Pin, Local SEO & 1-Tap WhatsApp",
-    labelNp: "Google Maps पिन, लोकल SEO र १-ट्याप WhatsApp",
+    id: "bundle",
+    label: "Domain & Hosting (1st Yr), 90+ PageSpeed, Search Console, SEO, Google Maps & Custom Linktree",
     price: 0,
     includedFree: true,
   },
   {
     id: "bilingual",
-    labelEn: "English + नेपाली Bilingual Switcher",
-    labelNp: "अंग्रेजी + नेपाली दुवै भाषा स्विच",
-    price: 6000,
+    label: "EN / नेपाली Bilingual Language Switcher",
+    price: 0,
+    includedFree: true,
   },
   {
     id: "payments",
-    labelEn: "eSewa / Khalti / Fonepay Integration",
-    labelNp: "eSewa / Khalti / Fonepay पेमेन्ट सेटअप",
-    price: 8000,
+    label: "eSewa, Khalti, Fonepay or International Card Checkout",
+    price: 6000,
   },
   {
     id: "priority",
-    labelEn: "Priority Express Delivery (7-Day Launch)",
-    labelNp: "फास्ट डेलिभरी (७ दिनमा लन्च)",
+    label: "Priority Express Delivery (7-Day Launch)",
     price: 5000,
   },
 ];
@@ -90,8 +56,7 @@ function formatNpr(amount: number) {
 
 export function PriceEstimator() {
   const [selectedTypeId, setSelectedTypeId] = useState<string>("growth");
-  const [selectedAddons, setSelectedAddons] = useState<string[]>(["maps_wa"]);
-  const isNp = false;
+  const [selectedAddons, setSelectedAddons] = useState<string[]>(["bundle", "bilingual"]);
 
   const siteType = SITE_TYPES.find((s) => s.id === selectedTypeId) ?? SITE_TYPES[1];
 
@@ -110,24 +75,22 @@ export function PriceEstimator() {
   const totalHigh = totalLow + 5000;
 
   const pickedAddonLabels = ADDONS.filter((a) => selectedAddons.includes(a.id)).map(
-    (a) => a.labelEn
+    (a) => a.label
   );
 
   const waMessage = [
-    "Namaste WebAagan! I tried your NPR Website Cost Estimator:",
-    `• Type: ${siteType.nameEn} (${formatNpr(siteType.base)})`,
-    `• Features: ${pickedAddonLabels.join(", ")}`,
+    "Namaste WebAagan! I used your NPR Website Cost Estimator:",
+    `• Package: ${siteType.name} (${formatNpr(siteType.base)})`,
+    `• Included / Add-ons: ${pickedAddonLabels.join(", ")}`,
     `• Estimated Budget: ${formatNpr(totalLow)} – ${formatNpr(totalHigh)}`,
-    "Can we discuss a free demo for my business?",
+    "Can we discuss a free preview for my business?",
   ].join("\n");
 
   return (
     <div className="estimator-shell" id="estimator">
       <div className="est-controls">
         <div>
-          <span className="est-step-label">
-            {isNp ? "१. वेबसाइटको प्रकार छान्नुहोस्" : "1. Choose your website type"}
-          </span>
+          <span className="est-step-label">1. Choose your website package</span>
           <div className="est-type-grid" role="radiogroup" aria-label="Website type">
             {SITE_TYPES.map((st) => (
               <button
@@ -141,7 +104,7 @@ export function PriceEstimator() {
                   trackEvent("estimator_pick_type", { type: st.id });
                 }}
               >
-                <strong>{isNp ? st.nameNp : st.nameEn}</strong>
+                <strong>{st.name}</strong>
                 <span>{formatNpr(st.base)}</span>
               </button>
             ))}
@@ -149,9 +112,7 @@ export function PriceEstimator() {
         </div>
 
         <div>
-          <span className="est-step-label">
-            {isNp ? "२. आवश्यक सुविधाहरू थप्नुहोस्" : "2. Add optional features"}
-          </span>
+          <span className="est-step-label">2. Included essentials &amp; optional upgrades</span>
           <div className="est-addons">
             {ADDONS.map((addon) => {
               const active = selectedAddons.includes(addon.id);
@@ -169,14 +130,10 @@ export function PriceEstimator() {
                         <path d="M20 6 9 17l-5-5" />
                       </svg>
                     </span>
-                    <strong>{isNp ? addon.labelNp : addon.labelEn}</strong>
+                    <strong>{addon.label}</strong>
                   </span>
                   <span className="est-addon-price">
-                    {addon.includedFree
-                      ? isNp
-                        ? "निःशुल्क समावेश"
-                        : "Included Free"
-                      : `+ ${formatNpr(addon.price)}`}
+                    {addon.includedFree ? "Included" : `+ ${formatNpr(addon.price)}`}
                   </span>
                 </button>
               );
@@ -187,28 +144,26 @@ export function PriceEstimator() {
 
       <div className="est-summary">
         <div>
-          <span className="est-total-label">
-            {isNp ? "अनुमानित बजेट (NPR)" : "Estimated Investment (NPR)"}
-          </span>
-          <div className="est-total-amount">
+          <span className="est-total-label">Estimated Investment (NPR)</span>
+          <div className="est-total-amount notranslate">
             {formatNpr(totalLow)} &ndash; {formatNpr(totalHigh)}
           </div>
           <span className="est-timeline">
-            {isNp
-              ? `तयार हुने समय: ${selectedAddons.includes("priority") ? "७ दिन" : siteType.daysNp}`
-              : `Typical Launch: ${selectedAddons.includes("priority") ? "7 Days (Express)" : siteType.daysEn}`}
+            Typical Launch: {selectedAddons.includes("priority") ? "7 Days (Express)" : siteType.days}
           </span>
         </div>
 
         <ul className="est-breakdown">
           <li>
-            <span>{isNp ? siteType.nameNp : siteType.nameEn}</span>
-            <strong>{formatNpr(siteType.base)}</strong>
+            <span>{siteType.name}</span>
+            <strong className="notranslate">{formatNpr(siteType.base)}</strong>
           </li>
           {ADDONS.filter((a) => selectedAddons.includes(a.id)).map((a) => (
             <li key={a.id}>
-              <span>{isNp ? a.labelNp : a.labelEn}</span>
-              <strong>{a.includedFree ? (isNp ? "फ्री" : "Free") : `+ ${formatNpr(a.price)}`}</strong>
+              <span>{a.label}</span>
+              <strong className="notranslate">
+                {a.includedFree ? "Included" : `+ ${formatNpr(a.price)}`}
+              </strong>
             </li>
           ))}
         </ul>
@@ -226,12 +181,11 @@ export function PriceEstimator() {
               })
             }
           >
-            {isNp ? "यो अनुमान WhatsApp मा पठाउनुहोस् →" : "Send Estimate on WhatsApp →"}
+            Send Estimate on WhatsApp &rarr;
           </a>
           <p className="est-note" style={{ marginTop: 10 }}>
-            {isNp
-              ? `अन्तिम मूल्य तपाईंको पेज र आवश्यकता अनुसार तय हुन्छ। सिधा कल: ${BRAND.phoneDisplay}`
-              : `Exact quote confirmed after a quick 5-minute chat. Direct call: ${BRAND.phoneDisplay}`}
+            Serving Banke, Bardiya, Surkhet, all of Nepal &amp; international clients. Direct call:{" "}
+            <span className="notranslate">{BRAND.phoneDisplay}</span>
           </p>
         </div>
       </div>

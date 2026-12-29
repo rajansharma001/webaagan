@@ -2,7 +2,6 @@
 
 import React, { useEffect } from "react";
 import { BRAND, buildWhatsAppUrl } from "@/data/webaagan";
-import { COPY } from "./LanguageContext";
 import { trackEvent } from "./AnalyticsScripts";
 
 interface ShowreelModalProps {
@@ -11,8 +10,6 @@ interface ShowreelModalProps {
 }
 
 export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
-  const t = COPY.en;
-
   useEffect(() => {
     if (!open) return;
     trackEvent("open_showreel_modal", { source: "hero" });
@@ -35,19 +32,14 @@ export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
     >
       <div className="modal-box reel-modal-box" onClick={(e) => e.stopPropagation()}>
         <div className="reel-modal-head">
-          <div>
-            <span className="kicker" style={{ display: "block", marginBottom: 4 }}>
-              {t.reelKicker}
-            </span>
-            <h3 id="reel-modal-title">{t.reelTitle}</h3>
-          </div>
+          <h3 id="reel-modal-title">60s Studio Showreel</h3>
           <button
             type="button"
             className="reel-close-btn"
             aria-label="Close showreel video"
             onClick={onClose}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
               <path d="M18 6 6 18" />
               <path d="m6 6 12 12" />
             </svg>
@@ -57,7 +49,7 @@ export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
         <div className="reel-video-wrap">
           <video
             src="/assets/webaagan-showreel.mp4"
-            poster="/assets/work-ambikeshori.jpg"
+            poster="/assets/showreel-poster.jpg"
             controls
             autoPlay
             playsInline
@@ -65,9 +57,9 @@ export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
         </div>
 
         <div className="reel-modal-foot">
-          <span className="reel-foot-note">{t.reelFoot}</span>
+          <span className="reel-foot-note">Want a free preview for your business?</span>
           <a
-            className="btn btn-emerald btn-sm"
+            className="btn btn-emerald reel-wa-btn"
             href={buildWhatsAppUrl(
               "Namaste WebAagan! I just watched your 60s showreel and want a free demo for my business."
             )}
@@ -75,7 +67,7 @@ export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
             rel="noopener noreferrer"
             onClick={() => trackEvent("whatsapp_click", { source: "showreel_modal" })}
           >
-            WhatsApp {BRAND.phoneShort} &rarr;
+            WhatsApp <span className="notranslate">{BRAND.phoneShort}</span> &rarr;
           </a>
         </div>
       </div>

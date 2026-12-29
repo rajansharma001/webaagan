@@ -5,7 +5,7 @@ import { BRAND } from "@/data/webaagan";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about WebAagan, a Kohalpur-based web studio helping Nepali businesses look trustworthy online and get direct customer inquiries.",
+    "WebAagan is a Kohalpur web studio serving Banke, Bardiya, Surkhet, all of Nepal, and international clients with fast 90+ PageSpeed websites.",
 };
 
 export default function AboutPage() {
@@ -19,7 +19,7 @@ export default function AboutPage() {
                 About <em>WebAagan.</em>
               </h1>
               <p className="page-lead">
-                A Kohalpur web studio crafting clean websites across Nepal.
+                Kohalpur web studio serving Banke, Bardiya, Surkhet, all Nepal &amp; global clients.
               </p>
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function AboutPage() {
           <div className="cta-banner">
             <div>
               <h2>Ready to bring your business online?</h2>
-              <p>Based in {BRAND.location} &middot; Serving businesses across Nepal.</p>
+              <p>Based in {BRAND.location} &middot; Serving Banke, Bardiya, Surkhet, Nepal &amp; Worldwide.</p>
             </div>
             <div className="cta-banner-actions">
               <Link className="btn btn-cream btn-lg" href="/contact">

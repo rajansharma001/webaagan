@@ -7,7 +7,7 @@ import { PriceEstimator } from "@/components/PriceEstimator";
 export const metadata: Metadata = {
   title: "Services & NPR Pricing",
   description:
-    "Explore WebAagan's web design services and transparent NPR pricing for Nepali businesses — starting from Rs. 14,999 with an interactive 3-click cost estimator.",
+    "WebAagan web design packages starting at Rs. 19,999, Rs. 29,999 & Rs. 39,999 — including domain, hosting, 90+ PageSpeed, Google Search Console, SEO, EN/NP bilingual, Google Maps & custom Linktree. Serving Banke, Bardiya, Surkhet, all Nepal & global clients.",
 };
 
 export default function ServicesPage() {
