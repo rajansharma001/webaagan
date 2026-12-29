@@ -379,36 +379,36 @@ export const VERIFIED_OUTCOMES: VerifiedOutcome[] = [
 export const NPR_PACKAGES = [
   {
     key: "starter",
-    badge: "Starter",
+    badge: "Starter · 4–7 Pages",
     featured: false,
     title: "Business Starter Website",
     price: "Rs. 19,999",
-    priceNote: "Starting · Complete launch bundle",
+    priceNote: "Template WordPress Theme · 1st-yr Domain & Hosting",
     summary:
       "Ideal for clinics, travel agencies, shops, hotels & local businesses across Banke, Bardiya, Surkhet & Nepal.",
     features: [
+      "4–7 pages built on a clean WordPress template theme",
       "Domain & fast hosting included (1st year)",
-      "Mobile-first custom design (90+ PageSpeed)",
+      "Mobile-first setup tuned for 90+ PageSpeed",
       "Google Search Console & basic SEO setup",
       "Google Maps pin + 1-tap WhatsApp & call",
-      "Custom branded Link-in-Bio (Linktree page)",
-      "SSL security & ready in 7–10 days",
+      "Custom branded Link-in-Bio (Linktree) & SSL",
     ],
     cta: "Choose Starter",
     serviceQuery: "Business Website",
   },
   {
     key: "growth",
-    badge: "Most Popular",
+    badge: "Most Popular · 8–14 Pages",
     featured: true,
     title: "Multi-Page Growth Website",
     price: "Rs. 29,999",
-    priceNote: "Starting · 5–8 custom pages",
+    priceNote: "Custom WordPress Theme · 1st-yr Domain & Hosting",
     summary:
-      "Best for growing Nepali & international brands needing multi-page SEO, bilingual support, and lead forms.",
+      "Best for growing Nepali & international brands needing custom design, deeper SEO, and bilingual reach.",
     features: [
+      "8–14 pages with a Custom WordPress Theme",
       "Everything in Starter + 1st-year Domain & Hosting",
-      "5–8 tailored pages (Services, Work, About, Contact)",
       "EN / नेपाली bilingual language switcher",
       "90+ PageSpeed, Search Console & local/global SEO",
       "Booking/quote forms, Google Maps & custom Linktree",
@@ -419,38 +419,38 @@ export const NPR_PACKAGES = [
   },
   {
     key: "commerce",
-    badge: "E-Commerce / Custom",
+    badge: "E-Commerce / Custom Stack",
     featured: false,
-    title: "Online Store or Custom Portal",
+    title: "Online Store or Custom Web App",
     price: "Rs. 39,999",
-    priceNote: "Starting · Full catalog & system",
+    priceNote: "Custom WordPress or Next.js / React / Node.js",
     summary:
-      "For retail stores, fashion brands, NGOs & global businesses needing product catalogs, payments, or custom portals.",
+      "For online stores, showrooms, NGOs & global businesses needing product catalogs or a modern JS stack.",
     features: [
-      "Everything in Growth + Cloud Hosting & Domain",
-      "Product catalog, smart search & easy admin panel",
-      "eSewa, Khalti, Fonepay, COD or international checkout",
-      "EN / नेपाली bilingual + 90+ PageSpeed optimization",
-      "Google Search Console, Analytics & custom Linktree",
-      "WhatsApp order alerts & priority support",
+      "Built on Custom WordPress or Next.js / React / Node.js",
+      "Domain & fast hosting included (1st year)",
+      "Product catalog, smart search & easy admin updates",
+      "Cash-on-Delivery & WhatsApp / email order alerts",
+      "EN / नेपाली bilingual, 90+ PageSpeed, SEO & Linktree",
+      "Online payment gateway integration available as add-on",
     ],
-    cta: "Choose Store / Portal",
+    cta: "Choose Store / Custom",
     serviceQuery: "Online Store",
   },
 ] as const;
 
 export const FAQS = [
   {
-    q: "What is included in the Rs. 19,999 starting package?",
-    a: "Domain & fast hosting (1st year), mobile-first custom design tuned for 90+ PageSpeed, Google Search Console & basic SEO setup, Google Maps pin, 1-tap WhatsApp & call buttons, SSL, and a custom branded Link-in-Bio (Linktree) page.",
+    q: "What is included in the Rs. 19,999 Starter package?",
+    a: "4–7 pages built on a clean WordPress template theme, 1st-year domain & hosting, 90+ PageSpeed setup, Google Search Console & basic SEO, Google Maps pin, 1-tap WhatsApp/call buttons, SSL, and a custom branded Link-in-Bio (Linktree).",
+  },
+  {
+    q: "Is online payment integration included in Rs. 39,999?",
+    a: "The Rs. 39,999 E-Commerce / Custom package includes full product catalog, cart, Cash-on-Delivery, and WhatsApp/email order alerts (using Custom WordPress or Next.js / React / Node.js). Online payment gateways like eSewa, Khalti, Fonepay, or cards can be added separately.",
   },
   {
     q: "Which locations do you work with?",
     a: "We are based in Kohalpur, Banke with strong local focus across Banke, Bardiya, and Surkhet — and we also serve clients across all of Nepal and internationally via WhatsApp, calls, and live preview links.",
-  },
-  {
-    q: "How fast can my website go live?",
-    a: "Starter websites usually launch in 7–10 days; multi-page growth websites and online stores launch in 10–21 days.",
   },
   {
     q: "Will I get support after launch?",

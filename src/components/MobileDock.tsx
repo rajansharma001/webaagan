@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BRAND, buildWhatsAppUrl } from "@/data/webaagan";
+import { buildWhatsAppUrl } from "@/data/webaagan";
 import { COPY } from "./LanguageContext";
 import { trackEvent } from "./AnalyticsScripts";
 
@@ -40,7 +40,7 @@ export function MobileDock() {
           <span>{t.dockWork}</span>
         </Link>
 
-        {/* Center Creative Elevated WhatsApp Action Pill */}
+        {/* Center Elevated WhatsApp Action */}
         <a
           className="mi-wa-fab"
           href={buildWhatsAppUrl("Namaste WebAagan! I'd like to talk about a website for my business.")}
@@ -49,24 +49,23 @@ export function MobileDock() {
           aria-label="Chat on WhatsApp"
           onClick={() => trackEvent("whatsapp_click", { source: "mobile_dock" })}
         >
-          <span className="mi-wa-pulse" aria-hidden="true" />
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.79-1.52A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.06-2.52.27-.3.6-.38.8-.38h.58c.19 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.18 1.4z" />
           </svg>
           <span>{t.dockChat}</span>
         </a>
 
-        <a
-          className="mi-item"
-          href={`tel:${BRAND.phoneTel}`}
-          aria-label="Call WebAagan"
-          onClick={() => trackEvent("call_click", { source: "mobile_dock" })}
+        <Link
+          href="/services#packages"
+          className={`mi-item ${pathname === "/services" ? "is-active" : ""}`}
+          aria-label="Pricing"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" />
+            <path d="M7 7h.01" />
           </svg>
-          <span>{t.dockCall}</span>
-        </a>
+          <span>Pricing</span>
+        </Link>
 
         <Link
           href="/contact"

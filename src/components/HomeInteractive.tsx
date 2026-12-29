@@ -195,7 +195,7 @@ export function HomeInteractive() {
                 {t.svcHeading1} <em>{t.svcHeadingEm}</em>
               </h2>
             </div>
-            <Link className="link-arrow" href="/services#estimator">
+            <Link className="link-arrow" href="/services#packages">
               <span>{t.svcLink}</span>
               <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path d="M5 12h14" />
@@ -213,8 +213,8 @@ export function HomeInteractive() {
             </div>
             <Link
               className="btn btn-emerald"
-              href="/services#estimator"
-              onClick={() => trackEvent("home_estimator_cta_click")}
+              href="/services#packages"
+              onClick={() => trackEvent("home_pricing_cta_click")}
             >
               <span>{t.nprStripCta} &rarr;</span>
             </Link>

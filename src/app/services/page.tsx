@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND, NPR_PACKAGES, buildWhatsAppUrl } from "@/data/webaagan";
 import { ServicesBento } from "@/components/ServicesBento";
-import { PriceEstimator } from "@/components/PriceEstimator";
 
 export const metadata: Metadata = {
   title: "Services & NPR Pricing",
   description:
-    "WebAagan web design packages starting at Rs. 19,999, Rs. 29,999 & Rs. 39,999 — including domain, hosting, 90+ PageSpeed, Google Search Console, SEO, EN/NP bilingual, Google Maps & custom Linktree. Serving Banke, Bardiya, Surkhet, all Nepal & global clients.",
+    "WebAagan web design packages starting at Rs. 19,999 (4–7 pages WordPress), Rs. 29,999 (8–14 pages custom WordPress) & Rs. 39,999 (E-commerce / Next.js / React / Node.js) — including domain, hosting, 90+ PageSpeed, Search Console, SEO, bilingual EN/NP, Google Maps & custom Linktree.",
 };
 
 export default function ServicesPage() {
@@ -24,8 +23,8 @@ export default function ServicesPage() {
                 Mobile-first websites with transparent NPR pricing.
               </p>
             </div>
-            <a className="btn btn-primary" href="#estimator">
-              <span>Estimate Cost</span>
+            <a className="btn btn-primary" href="#packages">
+              <span>View Packages</span>
               <svg className="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
@@ -41,7 +40,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section section-cream-alt">
+      <section className="section section-cream-alt" id="packages">
         <div className="container">
           <div className="section-head">
             <div>
@@ -50,7 +49,7 @@ export default function ServicesPage() {
                 Clear NPR scope, <em>no hidden fees.</em>
               </h2>
             </div>
-            <span className="cw-sub">Custom quotes available for larger web apps</span>
+            <span className="cw-sub">Payment gateways &amp; custom features quoted separately</span>
           </div>
 
           <div className="packages-grid">
@@ -64,7 +63,7 @@ export default function ServicesPage() {
                 </span>
                 <h3>{pkg.title}</h3>
                 <div className="pkg-price-row">
-                  <span className="pkg-price">{pkg.price}</span>
+                  <span className="pkg-price notranslate">{pkg.price}</span>
                   <span className="pkg-price-note">{pkg.priceNote}</span>
                 </div>
                 <p>{pkg.summary}</p>
@@ -90,22 +89,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section" id="estimator-section">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <span className="kicker">3-Click Cost Estimator</span>
-              <h2>
-                Calculate your <em>NPR estimate.</em>
-              </h2>
-            </div>
-            <span className="cw-sub">Pick your site type + features and send straight to WhatsApp</span>
-          </div>
-          <PriceEstimator />
-        </div>
-      </section>
-
-      <section className="section section-cream-alt">
+      <section className="section">
         <div className="container">
           <div className="cta-banner">
             <div>
@@ -113,16 +97,16 @@ export default function ServicesPage() {
               <p>Message us on WhatsApp and get honest advice within minutes.</p>
             </div>
             <div className="cta-banner-actions">
-              <Link className="btn btn-cream btn-lg" href="/contact">
+              <Link className="btn btn-cream" href="/contact">
                 Get Free Quote
               </Link>
               <a
-                className="btn btn-emerald btn-lg"
+                className="btn btn-emerald"
                 href={buildWhatsAppUrl("Namaste WebAagan! Help me pick the right website package for my business.")}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WhatsApp: {BRAND.phoneShort}
+                WhatsApp: <span className="notranslate">{BRAND.phoneShort}</span>
               </a>
             </div>
           </div>
