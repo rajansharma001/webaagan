@@ -293,82 +293,82 @@ export function HomeInteractive() {
       </section>
 
       {/* =========================================================
-          4. SEE HOW YOUR BUSINESS LOOKS ONLINE
+          4. REDESIGNED INDUSTRY SHOWCASE ("BUILT FOR YOUR INDUSTRY")
           ========================================================= */}
       <section className="section section-cream-alt" id="preview">
         <div className="container">
-          <div className="client-focus-card">
-            <div className="cf-header">
-              <div>
-                <span className="kicker">{t.kClientFirst}</span>
-                <h2>
-                  {t.cfHeading1} <em>{t.cfHeadingEm}</em> {t.cfHeading2}
-                </h2>
-              </div>
+          <div className="section-head">
+            <div>
+              <span className="kicker">{t.kClientFirst}</span>
+              <h2>
+                {t.cfHeading1} <em>{t.cfHeadingEm}</em> {t.cfHeading2}
+              </h2>
+            </div>
 
-              <div className="cf-tabs" role="tablist" aria-label="Select your business type">
-                {CLIENT_FOCUS_TABS.map((tab) => (
-                  <button
-                    key={tab.key}
-                    className={`cf-tab ${focusKey === tab.key ? "is-active" : ""}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={focusKey === tab.key}
-                    onClick={() => setFocusKey(tab.key)}
-                  >
-                    <span>{tab.label}</span>
-                  </button>
-                ))}
+            <div className="ind-tabs" role="tablist" aria-label="Select your business type">
+              {CLIENT_FOCUS_TABS.map((tab) => (
+                <button
+                  key={tab.key}
+                  className={`ind-tab ${focusKey === tab.key ? "is-active" : ""}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={focusKey === tab.key}
+                  onClick={() => setFocusKey(tab.key)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="ind-panel cf-stage-fade" key={currentFocus.key}>
+            <div className="ind-visual">
+              <img
+                src={currentFocus.image}
+                alt={`${currentFocus.mockName} website preview`}
+              />
+              <div className="ind-visual-scrim" />
+              <div className="ind-visual-bar">
+                <div>
+                  <strong>{currentFocus.mockName}</strong>
+                  <span>{currentFocus.mockSub}</span>
+                </div>
+                <span className="ind-time-chip">{currentFocus.timeline}</span>
               </div>
             </div>
 
-            <div className="cf-stage cf-stage-fade" key={currentFocus.key}>
-              <div className="cf-info">
-                <span className="cf-eyebrow">{currentFocus.eyebrow}</span>
-                <h3>{currentFocus.title}</h3>
-                <ul className="cf-benefits">
-                  {currentFocus.benefits.map((b) => (
-                    <li key={b}>
-                      <svg className="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+            <div className="ind-details">
+              <span className="cf-eyebrow">{currentFocus.eyebrow}</span>
+              <h3>{currentFocus.title}</h3>
+
+              <ul className="ind-benefits">
+                {currentFocus.benefits.map((b) => (
+                  <li key={b}>
+                    <span className="ind-check" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8">
                         <path d="M20 6 9 17l-5-5" />
                       </svg>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="cf-actions">
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-sm"
-                    onClick={() => jumpToContactWithService(currentFocus.servicePick)}
-                  >
-                    <span>{currentFocus.ctaLabel}</span>
-                    <svg className="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                      <path d="M5 12h14" />
-                      <path d="m12 5 7 7-7 7" />
-                    </svg>
-                  </button>
-                  <span className="cf-timeline">{currentFocus.timeline}</span>
-                </div>
-              </div>
+                    </span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
 
-              <div className="cf-preview">
-                <div className="cf-phone-mock">
-                  <div className="cfp-media">
-                    <img
-                      src={currentFocus.image}
-                      alt={`${currentFocus.mockName} website preview`}
-                    />
-                  </div>
-                  <div className="cfp-body">
-                    <strong>{currentFocus.mockName}</strong>
-                    <span>{currentFocus.mockSub}</span>
-                    <div className="cfp-btns" aria-hidden="true">
-                      <span className="cfp-btn-main">{currentFocus.mockBtn}</span>
-                      <span className="cfp-btn-sub">Directions</span>
-                    </div>
-                  </div>
-                </div>
+              <div className="ind-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => jumpToContactWithService(currentFocus.servicePick)}
+                >
+                  <span>{currentFocus.ctaLabel}</span>
+                  <svg className="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+                <Link className="btn btn-outline" href="/services#packages">
+                  View Pricing
+                </Link>
               </div>
             </div>
           </div>
