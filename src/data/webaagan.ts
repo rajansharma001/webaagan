@@ -1,0 +1,453 @@
+export const BRAND = {
+  name: "WebAagan",
+  tagline: "WEBSITES FOR BUSINESS",
+  phoneDisplay: "+977 984-9809355",
+  phoneShort: "984-9809355",
+  phoneTel: "+9779849809355",
+  whatsappNumber: "9779849809355",
+  email: "webaagan@gmail.com",
+  location: "Kohalpur, Banke, Nepal",
+  founderPortfolio: "https://rajansharma.info.np/",
+  socials: [
+    { name: "Facebook", handle: "@webaagan", href: "https://www.facebook.com/profile.php?id=61595312536743" },
+    { name: "Instagram", handle: "@webaagan", href: "https://www.instagram.com/webaagan/" },
+    { name: "TikTok", handle: "@web.aagan", href: "https://www.tiktok.com/@web.aagan" },
+    { name: "Threads", handle: "@webaagan", href: "https://www.threads.com/@webaagan" },
+    { name: "YouTube", handle: "@webaagan", href: "https://www.youtube.com/@webaagan" },
+    { name: "LinkedIn", handle: "@webaagan", href: "https://www.linkedin.com/company/webaagan/" },
+  ],
+} as const;
+
+export function buildWhatsAppUrl(message?: string): string {
+  if (!message) return `https://wa.me/${BRAND.whatsappNumber}`;
+  return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export interface ProjectCase {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  category: string;
+  filterKey: "live" | "showcase";
+  url: string;
+  liveUrl?: string;
+  location: string;
+  highlight: string;
+  statusLabel: string;
+  tags: string[];
+  summary: string;
+  goal: string;
+  solution: string;
+  outcome: string;
+  image: string;
+  mobileImage: string;
+  service: string;
+  features: string[];
+}
+
+export const PROJECTS: ProjectCase[] = [
+  {
+    slug: "ambikeshori-travels",
+    title: "Ambikeshori Tour & Travels",
+    shortTitle: "Ambikeshori",
+    category: "Travel Website",
+    filterKey: "live",
+    url: "ambikeshoritravels.com",
+    liveUrl: "https://ambikeshoritravels.com/",
+    location: "Nepalgunj, Banke",
+    highlight: "Live · Tour Packages & WhatsApp",
+    statusLabel: "Live Site",
+    tags: ["Travel Website", "Tour Packages", "WhatsApp Booking"],
+    summary:
+      "Fast, mobile-first travel agency website showcasing Western Nepal jungle safaris, tour packages, vehicle rentals, and direct WhatsApp trip booking.",
+    goal: "Ambikeshori Tour & Travels needed a trustworthy digital storefront in Nepalgunj where travelers could browse Bardia & Western Nepal packages and inquire directly without digging through social posts.",
+    solution:
+      "WebAagan designed and launched a clean, fast-loading travel website with curated tour itineraries, clear phone/WhatsApp call-to-action buttons, language support, and local SEO for Banke and Western Nepal.",
+    outcome:
+      "Travelers now explore packages seamlessly on mobile 4G and send direct booking inquiries straight to the agency’s WhatsApp and reservation desk.",
+    image: "/assets/work-ambikeshori.jpg",
+    mobileImage: "/assets/work-ambikeshori-mobile.jpg",
+    service: "Business Website",
+    features: [
+      "Tour Packages & Safari Showcase",
+      "Direct 1-Tap WhatsApp & Call Booking",
+      "Fast Mobile-First Navigation",
+      "Google Search & Local Banke SEO",
+    ],
+  },
+  {
+    slug: "banau-store",
+    title: "BANAU Luxury Store",
+    shortTitle: "BANAU Store",
+    category: "E-Commerce Store",
+    filterKey: "live",
+    url: "banau.com.np",
+    liveUrl: "https://banau.com.np/",
+    location: "Nepal",
+    highlight: "Live · Full Online Shopping Store",
+    statusLabel: "Live Site",
+    tags: ["E-Commerce", "Cart & Search", "Light / Dark UI"],
+    summary:
+      "Editorial luxury fashion, capsules, and footwear e-commerce storefront featuring smart product search, wishlist, shopping cart, and seamless dark/light shopping.",
+    goal: "BANAU wanted an unmistakable modern e-commerce brand experience in Nepal that felt like an international luxury label while remaining effortless on smartphones.",
+    solution:
+      "We engineered a responsive storefront with clean product discovery, smart search, wishlist & bag flows, category curation, and crisp editorial photography framing.",
+    outcome:
+      "Customers browse collections across footwear, clothing, and accessories smoothly on any device with instant checkout and direct support.",
+    image: "/assets/work-banau.jpg",
+    mobileImage: "/assets/work-banau-mobile.jpg",
+    service: "Online Store",
+    features: [
+      "Full Apparel & Footwear Storefront",
+      "Smart Product Search & Filters",
+      "Wishlist & Shopping Cart System",
+      "Light & Dark Mode Support",
+    ],
+  },
+  {
+    slug: "bheri-dental-clinic",
+    title: "Bheri Dental Clinic",
+    shortTitle: "Bheri Dental",
+    category: "Clinic Website",
+    filterKey: "showcase",
+    url: "bheridentalclinic.com.np",
+    location: "B.P. Chowk, Nepalgunj",
+    highlight: "7 Pages · 1-Tap WhatsApp Book",
+    statusLabel: "Completed",
+    tags: ["Clinic Website", "12 Services", "WhatsApp Book"],
+    summary:
+      "Complete 7-page specialist orthodontics & family dental clinic website led by Dr. Dev Raj Neupane, featuring an above-the-fold Quick Book bar, 12 interactive treatment drawers, and Google Maps.",
+    goal: "Patients searching Google for dental care and braces in Nepalgunj needed clear doctor credentials, treatment explanations, clinic timings, and a friction-free way to book on WhatsApp.",
+    solution:
+      "WebAagan built a warm, high-trust 7-page clinical website with Quick WhatsApp Booking, interactive service drawers, braces/aligners comparison, live Google Map embed, and a sticky mobile Call/Book/WhatsApp bar.",
+    outcome:
+      "Patients can inspect all 12 treatments, verify NMC credentials, get directions, and send a pre-filled WhatsApp appointment in two taps.",
+    image: "/assets/work-bheri-dental.jpg",
+    mobileImage: "/assets/work-bheri-dental-mobile.jpg",
+    service: "Hotel / Clinic Site",
+    features: [
+      "7-Page Complete Clinic Architecture",
+      "Above-the-Fold Quick WhatsApp Booking",
+      "12 Interactive Treatment Drawers",
+      "Live Google Maps & Sticky Mobile Bar",
+    ],
+  },
+  {
+    slug: "bee-group-nepal",
+    title: "BEE Group Nepal",
+    shortTitle: "BEE Group",
+    category: "Bilingual NGO Portal",
+    filterKey: "showcase",
+    url: "beegroup.org.np",
+    location: "Nepalgunj-12, Banke",
+    highlight: "EN / नेपाली Bilingual Portal",
+    statusLabel: "Completed",
+    tags: ["NGO Portal", "EN / नेपाली", "Projects & Docs"],
+    summary:
+      "Institutional web portal for Bheri Environmental Excellence Group serving Lumbini, Karnali, and Sudurpaschim with English/Nepali switching, field projects, tenders, careers, and downloadable reports.",
+    goal: "BEE Group needed a structured, transparent institutional website for international partners, donors, and local communities to explore 26+ years of field impact and procurement notices.",
+    solution:
+      "We crafted a clean bilingual portal featuring dedicated templates for projects, team, board members, partners, careers, procurement, downloads, and a custom staff-friendly CMS importer.",
+    outcome:
+      "Donors, staff, and community members easily access reports, open tenders, and field stories in both English and Nepali.",
+    image: "/assets/work-bee-group.jpg",
+    mobileImage: "/assets/work-bee-group-mobile.jpg",
+    service: "Business Website",
+    features: [
+      "Full English & नेपाली Bilingual UI",
+      "Field Projects, Gallery & Impact Stats",
+      "Procurement, Careers & PDF Downloads",
+      "Staff Training & Easy Content Updates",
+    ],
+  },
+  {
+    slug: "bmw-tours-travels",
+    title: "Best Mid West Tours & Travels",
+    shortTitle: "BMW Travels",
+    category: "Travel Website",
+    filterKey: "live",
+    url: "bmwtoursandtravels.com",
+    liveUrl: "https://bmwtoursandtravels.com/",
+    location: "Kohalpur, Banke",
+    highlight: "Live · Multi-Currency Travel Site",
+    statusLabel: "Live Site",
+    tags: ["Travel Website", "Multi-Currency", "Rara & Bardia"],
+    summary:
+      "Modern travel & destination discovery website for Best Mid West Tours & Travels in Kohalpur, showcasing curated Mid-Western Nepal itineraries with USD currency switching and instant WhatsApp support.",
+    goal: "Serving domestic and international travelers since 2013 AD, Best Mid West Tours wanted a crisp modern platform to present Rara Lake, Bardia, and Western Nepal trips professionally.",
+    solution:
+      "WebAagan built a visually engaging travel platform with destination cards, package details, multi-currency display, Plan-a-Trip CTA, and floating WhatsApp support.",
+    outcome:
+      "Travelers across Nepal and abroad discover Mid-Western Nepal tour packages easily and initiate trip planning directly from mobile or desktop.",
+    image: "/assets/work-bmw.jpg",
+    mobileImage: "/assets/work-bmw-mobile.jpg",
+    service: "Business Website",
+    features: [
+      "Curated Destination & Package Pages",
+      "Multi-Currency Display (NPR / USD)",
+      "Floating WhatsApp & Plan-a-Trip CTA",
+      "Responsive Desktop & Mobile Design",
+    ],
+  },
+];
+
+export const CLIENT_WALL = [
+  { abbr: "AT", name: "Ambikeshori Travels", loc: "Nepalgunj", accent: "" },
+  { abbr: "BN", name: "BANAU Store", loc: "Nepal", accent: "cl-emerald" },
+  { abbr: "BM", name: "Best Mid West Tours", loc: "Kohalpur", accent: "cl-orange" },
+  { abbr: "BD", name: "Bheri Dental Clinic", loc: "Nepalgunj", accent: "cl-emerald" },
+  { abbr: "BG", name: "BEE Group Nepal", loc: "Banke", accent: "" },
+  { abbr: "WA", name: "Your Business Next", loc: "All Nepal", accent: "cl-orange" },
+] as const;
+
+export interface ClientFocusItem {
+  key: string;
+  label: string;
+  eyebrow: string;
+  title: string;
+  benefits: string[];
+  ctaLabel: string;
+  servicePick: string;
+  timeline: string;
+  image: string;
+  badge: string;
+  mockName: string;
+  mockSub: string;
+  mockBtn: string;
+}
+
+export const CLIENT_FOCUS_TABS: ClientFocusItem[] = [
+  {
+    key: "travel",
+    label: "Travel",
+    eyebrow: "For Travel & Tour Agencies",
+    title: "Turn trip researchers into direct WhatsApp bookings.",
+    benefits: [
+      "Curated tour packages, itineraries & destination photos",
+      "Multi-currency support & instant WhatsApp inquiry buttons",
+      "Google Search visibility for Western Nepal, Rara & Bardia tours",
+    ],
+    ctaLabel: "Build My Travel Website",
+    servicePick: "Business Website",
+    timeline: "Launch in 10–14 days",
+    image: "/assets/work-ambikeshori.jpg",
+    badge: "Live Travel UI",
+    mockName: "Ambikeshori & BMW Travels",
+    mockSub: "Packages · Multi-Currency · WhatsApp",
+    mockBtn: "Plan Trip on WhatsApp",
+  },
+  {
+    key: "shop",
+    label: "E-Commerce",
+    eyebrow: "For Online Stores & Brands",
+    title: "Sell products 24/7 with an unforgettable storefront.",
+    benefits: [
+      "Clean product catalog, smart search, wishlist & shopping cart",
+      "eSewa, Khalti, Fonepay & Cash-on-Delivery order flows",
+      "Fast mobile checkout tailored for Nepal’s smartphone shoppers",
+    ],
+    ctaLabel: "Build My Online Store",
+    servicePick: "Online Store",
+    timeline: "Launch in 2–3 weeks",
+    image: "/assets/work-banau.jpg",
+    badge: "Live E-Commerce",
+    mockName: "BANAU Online Store",
+    mockSub: "Catalog · Search · Cart & Checkout",
+    mockBtn: "Shop Collection",
+  },
+  {
+    key: "clinic",
+    label: "Clinics",
+    eyebrow: "For Dental & Medical Clinics",
+    title: "Help local patients trust your doctors and book in two taps.",
+    benefits: [
+      "Clear treatment listings, doctor NMC credentials & clinic hours",
+      "Above-the-fold Quick Book bar straight to clinic WhatsApp",
+      "Live Google Maps directions & mobile Call/Book/WhatsApp dock",
+    ],
+    ctaLabel: "Build My Clinic Website",
+    servicePick: "Hotel / Clinic Site",
+    timeline: "Launch in 10–14 days",
+    image: "/assets/work-bheri-dental.jpg",
+    badge: "7-Page Clinic UI",
+    mockName: "Bheri Dental Clinic",
+    mockSub: "12 Services · Quick Book · Google Maps",
+    mockBtn: "Book Appointment",
+  },
+  {
+    key: "ngo",
+    label: "NGOs & Schools",
+    eyebrow: "For NGOs, Schools & Institutions",
+    title: "Present your impact, notices & reports with full clarity.",
+    benefits: [
+      "English & नेपाली bilingual interface for communities and donors",
+      "Organized field projects, photo galleries, tenders & PDF downloads",
+      "Simple admin workflow so your staff can post updates easily",
+    ],
+    ctaLabel: "Build Institutional Portal",
+    servicePick: "Business Website",
+    timeline: "Launch in 2–3 weeks",
+    image: "/assets/work-bee-group.jpg",
+    badge: "EN / नेपाली Portal",
+    mockName: "BEE Group Nepal",
+    mockSub: "Projects · Notices · Reports Hub",
+    mockBtn: "Explore Projects",
+  },
+  {
+    key: "hotel",
+    label: "Hotels & Local",
+    eyebrow: "For Hotels, Resorts & Local Businesses",
+    title: "Show up on Google Maps and capture direct calls without commissions.",
+    benefits: [
+      "High-impact room/service gallery, clear pricing & location pin",
+      "One-tap WhatsApp booking & direct phone call buttons",
+      "Fast loading on Nepali 4G with zero messy templates",
+    ],
+    ctaLabel: "Build My Business Website",
+    servicePick: "Hotel / Clinic Site",
+    timeline: "Launch in 7–14 days",
+    image: "/assets/work-bmw.jpg",
+    badge: "Direct Inquiries",
+    mockName: "Your Business Courtyard",
+    mockSub: "Gallery · Services · Google Maps",
+    mockBtn: "Book on WhatsApp",
+  },
+];
+
+export interface VerifiedOutcome {
+  lead: boolean;
+  slug: string;
+  tag: string;
+  liveUrl?: string;
+  domain: string;
+  headline: string;
+  summary: string;
+  deliverables: string[];
+  initials: string;
+  name: string;
+  role: string;
+  avatarClass: string;
+}
+
+export const VERIFIED_OUTCOMES: VerifiedOutcome[] = [
+  {
+    lead: true,
+    slug: "ambikeshori-travels",
+    tag: "Live Travel Site",
+    liveUrl: "https://ambikeshoritravels.com/",
+    domain: "ambikeshoritravels.com",
+    headline: "Western Nepal tour packages structured for instant 4G mobile inquiry",
+    summary:
+      "Replaced scattered social posts with a fast-loading travel storefront featuring Bardia & regional safari packages, clear itineraries, and 1-tap WhatsApp trip planning.",
+    deliverables: ["Tour Packages", "WhatsApp Inquiry", "Local SEO"],
+    initials: "AT",
+    name: "Ambikeshori Tour & Travels",
+    role: "Nepalgunj, Banke · Live Production Site",
+    avatarClass: "",
+  },
+  {
+    lead: false,
+    slug: "banau-store",
+    tag: "Live E-Commerce",
+    liveUrl: "https://banau.com.np/",
+    domain: "banau.com.np",
+    headline: "Full online fashion & footwear storefront with smart search and cart",
+    summary:
+      "Engineered a responsive Nepali e-commerce storefront with category curation, wishlist, shopping bag, and light/dark browsing tuned for smartphones.",
+    deliverables: ["Product Search", "Cart & Wishlist", "Mobile Checkout"],
+    initials: "BN",
+    name: "BANAU Luxury Store",
+    role: "Nepal · Live E-Commerce Store",
+    avatarClass: "av-emerald",
+  },
+  {
+    lead: false,
+    slug: "bee-group-nepal",
+    tag: "Bilingual Portal",
+    domain: "beegroup.org.np",
+    headline: "English & नेपाली institutional hub for 26+ years of field impact",
+    summary:
+      "Organized projects, procurement tenders, careers, and downloadable reports into a clear bilingual portal built for donors, staff, and local communities.",
+    deliverables: ["EN / नेपाली Toggle", "Tenders & Docs", "Staff-Friendly CMS"],
+    initials: "BG",
+    name: "BEE Group Nepal",
+    role: "Nepalgunj-12, Banke · Institutional Build",
+    avatarClass: "",
+  },
+];
+
+export const NPR_PACKAGES = [
+  {
+    key: "starter",
+    badge: "Starter",
+    featured: false,
+    title: "One-Page Business Courtyard",
+    price: "Rs. 14,999",
+    priceNote: "Starting · One-time build",
+    summary:
+      "Ideal for local clinics, shops, salons, cafes & service providers getting online fast.",
+    features: [
+      "Mobile-first custom brand design",
+      "Services, photo gallery & Google Maps",
+      "1-tap WhatsApp & direct call buttons",
+      "Ready in 7–10 days with full ownership",
+    ],
+    cta: "Select Starter Package",
+    serviceQuery: "Business Website",
+  },
+  {
+    key: "growth",
+    badge: "Most Popular",
+    featured: true,
+    title: "Multi-Page Growth Website",
+    price: "Rs. 29,999",
+    priceNote: "Starting · 5–8 custom pages",
+    summary:
+      "Best for travel agencies, clinics, hotels, schools & growing Nepali brands.",
+    features: [
+      "5–8 tailored pages (Services, Work, About, Contact)",
+      "Booking, appointment or admission forms",
+      "Local Google SEO & Nepali 4G speed tuning",
+      "Ready in 10–14 days + staff handover",
+    ],
+    cta: "Request Growth Quote",
+    serviceQuery: "Hotel / Clinic Site",
+  },
+  {
+    key: "commerce",
+    badge: "E-Commerce / Portal",
+    featured: false,
+    title: "Online Store or Custom Portal",
+    price: "Rs. 49,999",
+    priceNote: "Starting · Full catalog & system",
+    summary:
+      "For fashion brands, showrooms, retail stores & NGOs needing catalogs or bilingual hubs.",
+    features: [
+      "Product catalog, search & easy admin updates",
+      "eSewa, Khalti, Fonepay or Cash-on-Delivery flow",
+      "Instant WhatsApp / Email order alerts",
+      "Optional EN / नेपाली bilingual architecture",
+    ],
+    cta: "Discuss Store or Portal",
+    serviceQuery: "Online Store",
+  },
+] as const;
+
+export const FAQS = [
+  {
+    q: "How fast can my website go live?",
+    a: "Starter business websites usually launch in 7–10 days; multi-page sites and online stores take 2–3 weeks.",
+  },
+  {
+    q: "Do you work with clients outside Kohalpur & Banke?",
+    a: "Yes — we work with businesses across Kohalpur, Nepalgunj, Pokhara, Kathmandu, Surkhet, and all of Nepal via WhatsApp, calls, and live preview links.",
+  },
+  {
+    q: "Can you add Google Maps and WhatsApp booking buttons?",
+    a: "Yes, every WebAagan website includes mobile-first WhatsApp inquiry buttons, click-to-call, contact forms, and Google Maps setup.",
+  },
+  {
+    q: "Will I get support after launch?",
+    a: "Yes. Whenever you want to update photos, prices, packages, or notices, our team is just a phone call or WhatsApp message away (+977 984-9809355).",
+  },
+] as const;
