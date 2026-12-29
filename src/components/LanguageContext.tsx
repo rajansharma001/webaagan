@@ -182,7 +182,7 @@ export const COPY = {
     svcHeading1: "Designed to",
     svcHeadingEm: "bring inquiries",
     svcLink: "View NPR packages",
-    nprStripTitle: "All-Inclusive Packages — Rs. 19,999 · Rs. 29,999 · Rs. 39,999",
+    nprStripTitle: "All-Inclusive Packages — From Rs. 14,999 · Rs. 29,999 · Rs. 39,999",
     nprStripSub: "Includes Domain, Hosting, 90+ PageSpeed, Search Console, SEO, Google Maps & custom Linktree.",
     nprStripCta: "View Pricing",
     contactKicker: "Contact WebAagan",

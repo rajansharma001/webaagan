@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     template: "%s — WebAagan",
   },
   description:
-    "WebAagan builds fast, 90+ PageSpeed mobile-first websites starting from Rs. 19,999 — including domain, hosting, Google Search Console, SEO, Google Maps, EN/NP bilingual & custom Linktree. Based in Kohalpur serving Banke, Bardiya, Surkhet, all Nepal & international clients.",
+    "WebAagan builds fast, 90+ PageSpeed mobile-first websites starting from Rs. 14,999 — including 1st-year domain & hosting, Google Search Console, SEO, Google Maps, EN/NP bilingual & custom Linktree. Based in Kohalpur serving Banke, Bardiya, Surkhet, all Nepal & international clients.",
   keywords: [
     "WebAagan",
     "website design Kohalpur",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     apple: "/assets/favicon.png",
   },
   openGraph: {
-    title: "WebAagan — Websites for Business (Starting Rs. 19,999)",
+    title: "WebAagan — Websites for Business (From Rs. 14,999)",
     description:
       "Fast 90+ PageSpeed websites with Domain, Hosting, Google Maps, SEO, EN/नेपाली & WhatsApp — crafted in Kohalpur for Banke, Bardiya, Surkhet, all Nepal & international clients.",
     type: "website",
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WebAagan — Websites for Business",
     description:
-      "Mobile-first 90+ PageSpeed websites starting from Rs. 19,999 with Domain, Hosting, SEO, Google Maps & WhatsApp.",
+      "Mobile-first 90+ PageSpeed websites starting from Rs. 14,999 with Domain, Hosting, SEO, Google Maps & WhatsApp.",
     images: ["/assets/og-share.jpg"],
   },
 };
@@ -100,7 +100,7 @@ export default function RootLayout({
       "Web design, e-commerce, and custom web development studio based in Kohalpur, Banke serving Banke, Bardiya, Surkhet, all of Nepal, and international clients.",
     email: BRAND.email,
     telephone: BRAND.phoneDisplay,
-    priceRange: "NPR 19,999 - 54,999+",
+    priceRange: "NPR 14,999 - 55,000+ / USD",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Kohalpur",

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BRAND, NPR_PACKAGES, buildWhatsAppUrl } from "@/data/webaagan";
+import { BRAND, NPR_PACKAGES, PACKAGE_ADDONS, buildWhatsAppUrl } from "@/data/webaagan";
 import { ServicesBento } from "@/components/ServicesBento";
 
 export const metadata: Metadata = {
   title: "Services & NPR Pricing",
   description:
-    "WebAagan web design packages starting at Rs. 19,999 (4–7 pages WordPress), Rs. 29,999 (8–14 pages custom WordPress) & Rs. 39,999 (E-commerce / Next.js / React / Node.js) — including domain, hosting, 90+ PageSpeed, Search Console, SEO, bilingual EN/NP, Google Maps & custom Linktree.",
+    "WebAagan web design packages starting from Rs. 14,999 (4–7 pages Template WordPress), Rs. 29,999 (8–14 pages Custom WordPress) & Rs. 39,999 (WooCommerce / Next.js) — with 1st-yr domain & hosting, 90+ PageSpeed, SEO, EN/NP & Linktree. International projects quoted in USD.",
 };
 
 export default function ServicesPage() {
@@ -49,7 +49,7 @@ export default function ServicesPage() {
                 Clear NPR scope, <em>no hidden fees.</em>
               </h2>
             </div>
-            <span className="cw-sub">Payment gateways &amp; custom features quoted separately</span>
+            <span className="cw-sub">International projects quoted in USD</span>
           </div>
 
           <div className="packages-grid">
@@ -85,6 +85,27 @@ export default function ServicesPage() {
                 </Link>
               </article>
             ))}
+          </div>
+
+          <div className="addons-wrap">
+            <div className="addons-head">
+              <h3>Optional Add-Ons &amp; Upgrades</h3>
+              <span>International projects quoted in USD</span>
+            </div>
+            <div className="addons-grid">
+              {PACKAGE_ADDONS.map((addon) => (
+                <div key={addon.title} className="addon-card">
+                  <div className="addon-top">
+                    <strong>{addon.title}</strong>
+                    <span className="addon-price notranslate">{addon.price}</span>
+                  </div>
+                  <p>{addon.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p className="pricing-footnote">
+              1st-year domain &amp; shared hosting included in every package. Standard annual renewal applies from Year 2 (typically Rs. 4,000&ndash;6,000/yr). International clients are quoted in USD.
+            </p>
           </div>
         </div>
       </section>

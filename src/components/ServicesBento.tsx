@@ -12,7 +12,7 @@ const SERVICE_CARDS = [
     num: "01",
     title: "Business Websites",
     serviceKey: "Business Website",
-    price: "From Rs. 19,999",
+    price: "From Rs. 14,999",
     desc: "Complete websites for businesses in Banke, Bardiya, Surkhet, across Nepal & worldwide — with domain, hosting & custom Linktree.",
     points: [
       "Domain, fast hosting & 90+ PageSpeed",

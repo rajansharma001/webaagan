@@ -382,13 +382,13 @@ export const NPR_PACKAGES = [
     badge: "Starter · 4–7 Pages",
     featured: false,
     title: "Business Starter Website",
-    price: "Rs. 19,999",
+    price: "From Rs. 14,999",
     priceNote: "Template WordPress Theme · 1st-yr Domain & Hosting",
     summary:
-      "Ideal for clinics, travel agencies, shops, hotels & local businesses across Banke, Bardiya, Surkhet & Nepal.",
+      "Ideal entry package for local clinics, travel agencies, hotels & shops across Banke, Bardiya, Surkhet & Nepal.",
     features: [
       "4–7 pages built on a clean WordPress template theme",
-      "Domain & fast hosting included (1st year)",
+      "1st-year domain & shared hosting included (renewal Yr 2+)",
       "Mobile-first setup tuned for 90+ PageSpeed",
       "Google Search Console & basic SEO setup",
       "Google Maps pin + 1-tap WhatsApp & call",
@@ -402,13 +402,13 @@ export const NPR_PACKAGES = [
     badge: "Most Popular · 8–14 Pages",
     featured: true,
     title: "Multi-Page Growth Website",
-    price: "Rs. 29,999",
+    price: "Starting Rs. 29,999",
     priceNote: "Custom WordPress Theme · 1st-yr Domain & Hosting",
     summary:
-      "Best for growing Nepali & international brands needing custom design, deeper SEO, and bilingual reach.",
+      "Best for growing clinics, schools, travel companies, hotels & NGOs needing bespoke design and deeper SEO.",
     features: [
       "8–14 pages with a Custom WordPress Theme",
-      "Everything in Starter + 1st-year Domain & Hosting",
+      "1st-year domain & hosting included (renewal Yr 2+)",
       "EN / नेपाली bilingual language switcher",
       "90+ PageSpeed, Search Console & local/global SEO",
       "Booking/quote forms, Google Maps & custom Linktree",
@@ -419,41 +419,64 @@ export const NPR_PACKAGES = [
   },
   {
     key: "commerce",
-    badge: "E-Commerce / Custom Stack",
+    badge: "E-Commerce / Custom",
     featured: false,
-    title: "Online Store or Custom Web App",
-    price: "Rs. 39,999",
-    priceNote: "Custom WordPress or Next.js / React / Node.js",
+    title: "Online Store or Next.js Site",
+    price: "From Rs. 39,999",
+    priceNote: "Custom WordPress Store or Next.js Frontend Site",
     summary:
-      "For online stores, showrooms, NGOs & global businesses needing product catalogs or a modern JS stack.",
+      "For online stores, showrooms, NGOs & brands needing product catalogs or ultra-fast Next.js architecture.",
     features: [
-      "Built on Custom WordPress or Next.js / React / Node.js",
-      "Domain & fast hosting included (1st year)",
+      "Custom WordPress / WooCommerce or Next.js Frontend",
+      "1st-year domain & hosting included (renewal Yr 2+)",
       "Product catalog, smart search & easy admin updates",
       "Cash-on-Delivery & WhatsApp / email order alerts",
       "EN / नेपाली bilingual, 90+ PageSpeed, SEO & Linktree",
-      "Online payment gateway integration available as add-on",
+      "Payment gateways & full-stack apps quoted as add-ons",
     ],
     cta: "Choose Store / Custom",
     serviceQuery: "Online Store",
   },
 ] as const;
 
+export const PACKAGE_ADDONS = [
+  {
+    title: "Online Payment Gateway",
+    price: "+ Rs. 6,000–10,000",
+    desc: "eSewa, Khalti, Fonepay or international card / Stripe checkout integration.",
+  },
+  {
+    title: "Full-Stack Custom Web App",
+    price: "From Rs. 55,000+",
+    desc: "Custom Next.js, React & Node.js backend with database, auth & admin dashboard.",
+  },
+  {
+    title: "60s Promo Demo Video",
+    price: "+ Rs. 5,000–8,000",
+    desc: "Nepali or English launch reel formatted for Facebook, TikTok, Reels & YouTube.",
+  },
+  {
+    title: "Monthly Care Plan",
+    price: "Rs. 1,500–2,500 / mo",
+    desc: "Regular backups, photo & price updates, security checks & WhatsApp support.",
+  },
+] as const;
+
 export const FAQS = [
   {
-    q: "What is included in the Rs. 19,999 Starter package?",
-    a: "4–7 pages built on a clean WordPress template theme, 1st-year domain & hosting, 90+ PageSpeed setup, Google Search Console & basic SEO, Google Maps pin, 1-tap WhatsApp/call buttons, SSL, and a custom branded Link-in-Bio (Linktree).",
+    q: "What is included in the Rs. 14,999 Starter package?",
+    a: "4–7 pages built on a clean WordPress template theme, 1st-year domain & shared hosting (annual renewal applies from Year 2), 90+ PageSpeed setup, Google Search Console & basic SEO, Google Maps pin, 1-tap WhatsApp/call buttons, SSL, and a custom branded Link-in-Bio (Linktree).",
   },
   {
     q: "Is online payment integration included in Rs. 39,999?",
-    a: "The Rs. 39,999 E-Commerce / Custom package includes full product catalog, cart, Cash-on-Delivery, and WhatsApp/email order alerts (using Custom WordPress or Next.js / React / Node.js). Online payment gateways like eSewa, Khalti, Fonepay, or cards can be added separately.",
+    a: "The Rs. 39,999 E-Commerce / Custom package covers a Custom WordPress / WooCommerce store or Next.js frontend site with Cash-on-Delivery and WhatsApp/email order alerts. Online payment gateways (eSewa, Khalti, Fonepay, Stripe) are +Rs. 6,000–10,000, and full-stack Next.js/React/Node.js custom apps start from Rs. 55,000+.",
   },
   {
-    q: "Which locations do you work with?",
-    a: "We are based in Kohalpur, Banke with strong local focus across Banke, Bardiya, and Surkhet — and we also serve clients across all of Nepal and internationally via WhatsApp, calls, and live preview links.",
+    q: "Do you work with international clients as well as local Nepali businesses?",
+    a: "Yes — we focus strongly on Banke, Bardiya, and Surkhet, serve businesses across all of Nepal in NPR, and build websites for international clients quoted in USD.",
   },
   {
-    q: "Will I get support after launch?",
-    a: "Yes. Whenever you want to update photos, prices, packages, or notices, our team is just a phone call or WhatsApp message away (+977 984-9809355).",
+    q: "What happens after the 1st year for domain & hosting?",
+    a: "1st-year domain and hosting are included in every package. From Year 2 onward, standard annual domain & hosting renewal applies (typically Rs. 4,000–6,000/yr), with optional monthly care plans if you want ongoing updates.",
   },
 ] as const;
