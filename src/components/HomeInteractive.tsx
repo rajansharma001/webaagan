@@ -206,18 +206,51 @@ export function HomeInteractive() {
 
           <ServicesBento onPickService={setPickedService} />
 
-          <div className="story-npr-strip">
-            <div>
-              <strong>{t.nprStripTitle}</strong>
-              <p>{t.nprStripSub}</p>
+          {/* Redesigned Structured 3-Tier Pricing Strip */}
+          <div className="home-pricing-band">
+            <div className="hpb-top">
+              <div>
+                <span className="hpb-kicker">Transparent NPR Packages</span>
+                <h3>Simple pricing. Everything included to launch.</h3>
+                <ul className="hpb-inclusions" aria-label="Included in every package">
+                  <li>1st-Yr Domain &amp; Hosting</li>
+                  <li>Search Console &amp; SEO</li>
+                  <li>Google Maps</li>
+                  <li>Custom Linktree</li>
+                </ul>
+              </div>
+
+              <div className="hpb-cta-col">
+                <Link
+                  className="btn btn-emerald"
+                  href="/services#packages"
+                  onClick={() => trackEvent("home_pricing_cta_click")}
+                >
+                  <span>Compare Packages &rarr;</span>
+                </Link>
+                <span className="hpb-usd-note">International projects quoted in USD</span>
+              </div>
             </div>
-            <Link
-              className="btn btn-emerald"
-              href="/services#packages"
-              onClick={() => trackEvent("home_pricing_cta_click")}
-            >
-              <span>{t.nprStripCta} &rarr;</span>
-            </Link>
+
+            <div className="hpb-tiers">
+              <Link className="hpb-tier" href="/services#packages">
+                <span className="hpb-tier-name">Starter</span>
+                <strong className="notranslate">From Rs. 14,999</strong>
+                <span className="hpb-tier-meta">4–7 Pages &middot; Template WP</span>
+              </Link>
+
+              <Link className="hpb-tier is-featured" href="/services#packages">
+                <span className="hpb-tier-name">Growth &middot; Popular</span>
+                <strong className="notranslate">Rs. 29,999</strong>
+                <span className="hpb-tier-meta">8–14 Pages &middot; Custom WP</span>
+              </Link>
+
+              <Link className="hpb-tier" href="/services#packages">
+                <span className="hpb-tier-name">Store / Next.js</span>
+                <strong className="notranslate">From Rs. 39,999</strong>
+                <span className="hpb-tier-meta">WooCommerce or Next.js</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

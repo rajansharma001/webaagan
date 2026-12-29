@@ -12,15 +12,10 @@ const SERVICE_CARDS = [
     num: "01",
     title: "Business Websites",
     serviceKey: "Business Website",
-    price: "From Rs. 14,999",
-    desc: "Complete websites for businesses in Banke, Bardiya, Surkhet, across Nepal & worldwide — with domain, hosting & custom Linktree.",
-    points: [
-      "Domain, fast hosting & mobile-first layout",
-      "Google Search Console, SEO & custom Link-in-Bio",
-      "Direct 1-tap WhatsApp & call buttons",
-    ],
+    tag: "From Rs. 14,999",
+    desc: "Fast, mobile-first sites for clinics, hotels, travel agencies & offices — ready in 7–14 days.",
+    chips: ["Domain & Hosting", "WhatsApp & Call", "Custom Linktree"],
     cta: "Start Website",
-    featured: true,
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="2" y="3" width="20" height="14" rx="2" />
@@ -33,15 +28,10 @@ const SERVICE_CARDS = [
     num: "02",
     title: "Google Maps & Search SEO",
     serviceKey: "Business Website",
-    price: "Included Free",
-    desc: "Rank in Google Search & Maps across Banke, Bardiya, Surkhet, all of Nepal, and international searches.",
-    points: [
-      "Google Search Console & basic SEO setup",
-      "Google Maps pin & business verification",
-      "90+ PageSpeed on Custom & Next.js builds",
-    ],
-    cta: "Get Found Locally",
-    featured: false,
+    tag: "Included Free",
+    desc: "Get discovered on Google Search & Maps across Banke, Bardiya, Surkhet, all Nepal & worldwide.",
+    chips: ["Search Console", "Google Maps Pin", "90+ Custom Speed"],
+    cta: "Get Found",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
@@ -53,15 +43,10 @@ const SERVICE_CARDS = [
     num: "03",
     title: "Online Stores & Custom Apps",
     serviceKey: "Online Store",
-    price: "From Rs. 39,999",
-    desc: "Product catalogs and custom web systems built with Custom WordPress or Next.js, React & Node.js.",
-    points: [
-      "Custom WordPress or Next.js / React / Node.js",
-      "Product catalog, search & Cash-on-Delivery flow",
-      "WhatsApp order alerts (payment gateway add-on)",
-    ],
+    tag: "From Rs. 39,999",
+    desc: "Product catalogs and modern web apps crafted with Custom WordPress or Next.js, React & Node.js.",
+    chips: ["WooCommerce / Next.js", "COD & WhatsApp", "Gateway Add-on"],
     cta: "Launch Store",
-    featured: false,
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
@@ -74,15 +59,10 @@ const SERVICE_CARDS = [
     num: "04",
     title: "Redesign & Local Care",
     serviceKey: "Website Redesign",
-    price: "Custom Upgrade",
-    desc: "Turn slow, outdated sites into crisp, modern websites backed by responsive support right from Kohalpur.",
-    points: [
-      "Modern mobile-first UI refresh",
-      "Speed & image optimization",
-      "Ongoing updates over WhatsApp",
-    ],
+    tag: "Custom Upgrade",
+    desc: "Refresh slow, outdated sites into crisp mobile experiences backed by friendly Kohalpur support.",
+    chips: ["Modern UI Refresh", "Speed Tuning", "WhatsApp Support"],
     cta: "Upgrade Site",
-    featured: false,
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
@@ -107,28 +87,20 @@ export function ServicesBento({ onPickService }: ServicesBentoProps) {
   return (
     <div className="services-clean-grid">
       {SERVICE_CARDS.map((card) => (
-        <article
-          key={card.num}
-          className={`svc-clean-card ${card.featured ? "is-featured" : ""}`}
-        >
+        <article key={card.num} className="svc-clean-card">
           <div className="svc-card-top">
             <span className="svc-icon-box">{card.icon}</span>
-            <span className="svc-price-tag">{card.price}</span>
+            <span className="svc-price-tag notranslate">{card.tag}</span>
           </div>
 
           <h3>{card.title}</h3>
           <p className="svc-desc">{card.desc}</p>
 
-          <ul className="svc-points">
-            {card.points.map((pt) => (
-              <li key={pt}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-                <span>{pt}</span>
-              </li>
+          <div className="svc-chips" aria-label="Included highlights">
+            {card.chips.map((ch) => (
+              <span key={ch}>{ch}</span>
             ))}
-          </ul>
+          </div>
 
           <Link
             className="svc-card-link"
