@@ -2,12 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Instrument_Serif, Noto_Sans_Devanagari } from "next/font/google";
 import "./webaagan.css";
 import { BRAND } from "@/data/webaagan";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { MobileDock } from "@/components/MobileDock";
-import { MotionController } from "@/components/MotionController";
+import { AppShell } from "@/components/AppShell";
 import { LanguageProvider } from "@/components/LanguageContext";
-import { CurrencyProvider } from "@/components/CurrencyContext";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -133,16 +129,7 @@ export default function RootLayout({
         />
         <AnalyticsScripts />
         <LanguageProvider>
-          <CurrencyProvider>
-            <a className="skip-link" href="#main">
-              Skip to content
-            </a>
-            <SiteHeader />
-            <MotionController />
-            <main id="main">{children}</main>
-            <SiteFooter />
-            <MobileDock />
-          </CurrencyProvider>
+          <AppShell>{children}</AppShell>
         </LanguageProvider>
       </body>
     </html>

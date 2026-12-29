@@ -161,7 +161,7 @@ function DraggableCurrencyMenu({
 
   const openBelow = pos !== null && pos.y < 140;
   const alignRight =
-    pos !== null && typeof window !== "undefined" && pos.x > window.innerWidth - 190;
+    pos === null || (typeof window !== "undefined" && pos.x > window.innerWidth - 190);
 
   return (
     <div
@@ -172,7 +172,9 @@ function DraggableCurrencyMenu({
           ? {
               left: `${pos.x}px`,
               top: `${pos.y}px`,
+              right: "auto",
               bottom: "auto",
+              transform: "none",
             }
           : undefined
       }

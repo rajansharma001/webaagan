@@ -230,7 +230,7 @@ export function HomeInteractive() {
                   <span>Compare Packages &rarr;</span>
                 </Link>
                 <span className="hpb-usd-note">
-                  {isUsd ? "Switch to NPR using bottom-left toggle" : "International? Switch to USD below"}
+                  {isUsd ? "Switch back to NPR via floating button" : "International? Switch to USD anytime"}
                 </span>
               </div>
             </div>
