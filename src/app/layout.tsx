@@ -53,8 +53,8 @@ export const metadata: Metadata = {
     "international web design studio Nepal",
   ],
   icons: {
-    icon: "/assets/favicon.png",
-    apple: "/assets/favicon.png",
+    icon: "/assets/favicon.png?v=2",
+    apple: "/assets/favicon.png?v=2",
   },
   openGraph: {
     title: "WebAagan — Websites for Business (From Rs. 14,999)",

@@ -24,7 +24,7 @@ export function ProjectsDirectory() {
 
       <section className="section section-cream-alt">
         <div className="container">
-          <div className="projects-grid-five">
+          <div className="projects-grid-six">
             {PROJECTS.map((proj) => (
               <Link
                 key={proj.slug}

@@ -280,8 +280,8 @@ export function HomeInteractive() {
             </Link>
           </div>
 
-          <div className="projects-grid-five">
-            {PROJECTS.map((proj) => (
+          <div className="projects-grid-six">
+            {PROJECTS.slice(0, 6).map((proj) => (
               <article
                 key={proj.slug}
                 className="project-card project-card-clean"
@@ -318,7 +318,7 @@ export function HomeInteractive() {
 
           <div className="home-proj-more">
             <Link className="btn btn-outline" href="/projects">
-              <span>{t.viewAllProjects}</span>
+              <span>{t.viewAllProjects} ({PROJECTS.length})</span>
               <svg className="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
