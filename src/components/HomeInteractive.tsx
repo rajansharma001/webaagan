@@ -44,7 +44,7 @@ export function HomeInteractive() {
   return (
     <>
       {/* =========================================================
-          1. CLEAN MOBILE-FIRST HERO + METRIC BAR + LIVE SLIDES
+          1. CLEAN HERO + METRIC BAR + LIVE SLIDES
           ========================================================= */}
       <section className="hero">
         <div className="container">
@@ -192,7 +192,7 @@ export function HomeInteractive() {
       </section>
 
       {/* =========================================================
-          2. SERVICES & TRANSPARENT NPR PRICING (SEPARATES HERO & PROJECTS)
+          2. SERVICES & CLEAR PRICING (SEPARATES HERO & PROJECTS)
           ========================================================= */}
       <section className="section section-cream-alt" id="services">
         <div className="container">
@@ -219,9 +219,9 @@ export function HomeInteractive() {
             <div className="hpb-top">
               <div>
                 <span className="hpb-kicker">
-                  {isUsd ? "International USD Packages" : "Transparent NPR Packages"}
+                  {isUsd ? "Website Price (USD)" : "Website Price"}
                 </span>
-                <h3>Simple pricing. Everything included to launch.</h3>
+                <h3>Simple price. No hidden charge.</h3>
                 <ul className="hpb-inclusions" aria-label="Included in every package">
                   <li>1st-Yr Domain &amp; Hosting</li>
                   <li>Search Console &amp; SEO</li>

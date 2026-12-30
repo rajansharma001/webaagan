@@ -5,7 +5,7 @@ import { BRAND } from "@/data/webaagan";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "WebAagan is a Kohalpur web studio serving Banke, Bardiya, Surkhet, all of Nepal, and international clients with fast mobile-first websites.",
+    "WebAagan is based in Kohalpur, serving Banke, Bardiya, Surkhet, all of Nepal, and international clients with fast, easy to use business websites.",
   alternates: {
     canonical: "/about",
   },
@@ -41,16 +41,16 @@ export default function AboutPage() {
             </article>
             <article className="about-card">
               <span className="bs-num">02</span>
-              <h3>Mobile-First Speed</h3>
+              <h3>Fast on Phone</h3>
               <p>
-                Most Nepali customers browse on phones. Every site is tuned to load fast on 4G and look crisp on small screens.
+                Most customers in Nepal open websites on their phone. We build fast websites that open quickly on 4G and are easy to use on small screens.
               </p>
             </article>
             <article className="about-card">
               <span className="bs-num">03</span>
-              <h3>Built for Inquiries</h3>
+              <h3>Built for Real Calls</h3>
               <p>
-                Clear services, Google Maps pins, contact forms, and WhatsApp buttons make reaching your business effortless.
+                Clear services, Google Maps pin, quote form, and WhatsApp buttons make it easy for customers to call or message your shop.
               </p>
             </article>
           </div>

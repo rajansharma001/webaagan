@@ -15,7 +15,7 @@ const SERVICE_CARDS = [
     serviceKey: "Business Website",
     tag: "From Rs. 14,999",
     tagUsd: "From $199",
-    desc: "Fast, mobile-first sites for clinics, hotels, travel agencies & offices — ready in 7–14 days.",
+    desc: "Website for clinic, hotel, travel agency, shop or office. Ready in 7 to 14 days.",
     chips: ["Domain & Hosting", "WhatsApp & Call", "Custom Linktree"],
     cta: "Start Website",
     icon: (
@@ -32,7 +32,7 @@ const SERVICE_CARDS = [
     serviceKey: "Business Website",
     tag: "Included Free",
     tagUsd: "Included Free",
-    desc: "Get discovered on Google Search & Maps across Banke, Bardiya, Surkhet, all Nepal & worldwide.",
+    desc: "People can find your business on Google Search and Google Maps.",
     chips: ["Search Console", "Google Maps Pin", "90+ Custom Speed"],
     cta: "Get Found",
     icon: (
@@ -48,7 +48,7 @@ const SERVICE_CARDS = [
     serviceKey: "Online Store",
     tag: "From Rs. 39,999",
     tagUsd: "From $499",
-    desc: "Product catalogs and modern web apps crafted with Custom WordPress or Next.js, React & Node.js.",
+    desc: "Online shop for your products. We build with WordPress or Next.js, as per your need.",
     chips: ["WooCommerce / Next.js", "COD & WhatsApp", "Gateway Add-on"],
     cta: "Launch Store",
     icon: (
@@ -65,7 +65,7 @@ const SERVICE_CARDS = [
     serviceKey: "Website Redesign",
     tag: "Custom Upgrade",
     tagUsd: "Custom Upgrade",
-    desc: "Refresh slow, outdated sites into crisp mobile experiences backed by friendly Kohalpur support.",
+    desc: "Your old website is slow or looks old? We will fix the design and speed. Support from Kohalpur.",
     chips: ["Modern UI Refresh", "Speed Tuning", "WhatsApp Support"],
     cta: "Upgrade Site",
     icon: (

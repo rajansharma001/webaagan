@@ -60,7 +60,7 @@ export const PROJECTS: ProjectCase[] = [
     tags: ["Travel Website", "Tour Packages", "WhatsApp"],
     summary:
       "Production travel agency website featuring destinations, tour packages, fleet & flights overview, recent trips, feedback, Google Maps, and WhatsApp contact.",
-    goal: "Ambikeshori Tour & Travels needed a clear digital presence in Nepalgunj to showcase destinations, tour packages, and vehicle/flight services.",
+    goal: "Ambikeshori Tour & Travels needed a clear website in Nepalgunj to show their destinations, tour packages, and vehicle/flight services.",
     solution:
       "Built a fast responsive travel site with Destinations, Tour Packages, Recent Trips, Services, Feedback, Google Maps, and direct phone/WhatsApp links.",
     outcome:
@@ -593,7 +593,7 @@ export const NPR_PACKAGES = [
     features: [
       "4–7 pages built on a clean WordPress template theme",
       "1st-year domain & shared hosting included (renewal Yr 2+)",
-      "Mobile-first responsive layout & clean speed setup",
+      "Easy to use mobile-friendly layout & fast loading",
       "Google Search Console & basic SEO setup",
       "Google Maps pin + 1-tap WhatsApp & call",
       "Custom branded Link-in-Bio (Linktree) & SSL",
@@ -610,7 +610,7 @@ export const NPR_PACKAGES = [
     priceUsd: "Starting $349",
     priceNote: "Custom WordPress Theme · 1st-yr Domain & Hosting",
     summary:
-      "Best for growing clinics, schools, travel companies, hotels & NGOs needing bespoke design and deeper SEO.",
+      "Best for clinics, schools, travel companies, hotels & NGOs that want custom design and stronger Google search setup.",
     features: [
       "8–14 pages with a Custom WordPress Theme",
       "1st-year domain & hosting included (renewal Yr 2+)",
@@ -631,7 +631,7 @@ export const NPR_PACKAGES = [
     priceUsd: "From $499",
     priceNote: "Custom WordPress Store or Next.js Frontend Site",
     summary:
-      "For online stores, showrooms, NGOs & brands needing product catalogs or ultra-fast Next.js architecture.",
+      "For online shops, showrooms, NGOs & brands that need a product catalog or a fast Next.js website.",
     features: [
       "Custom WordPress / WooCommerce or Next.js Frontend",
       "1st-year domain & hosting included (renewal Yr 2+)",
@@ -669,18 +669,18 @@ export const PACKAGE_ADDONS = [
 export const FAQS = [
   {
     q: "What is included in the Rs. 14,999 Starter package?",
-    a: "4–7 pages built on a clean WordPress template theme, 1st-year domain & shared hosting (annual renewal applies from Year 2), mobile-first responsive design, Google Search Console & basic SEO, Google Maps pin, 1-tap WhatsApp/call buttons, SSL, and a custom branded Link-in-Bio (Linktree).",
+    a: "You get 4 to 7 pages, domain and hosting for first year, mobile friendly design, Google Maps location, WhatsApp and call button, SSL, and a link page for your social media. From second year, domain and hosting renewal is separate.",
   },
   {
     q: "Is online payment integration included in Rs. 39,999?",
-    a: "The Rs. 39,999 E-Commerce / Custom package covers a Custom WordPress / WooCommerce store or Next.js frontend site with Cash-on-Delivery and WhatsApp/email order alerts. Online payment gateways (eSewa, Khalti, Fonepay, cards) start from Rs. 15,000+ (excluding bank/provider merchant fees), and full-stack Next.js/React/Node.js custom apps start from Rs. 55,000+.",
+    a: "The Rs. 39,999 package covers a custom WordPress / WooCommerce shop or Next.js frontend website with Cash-on-Delivery and WhatsApp/email order alerts. Online payment gateways (eSewa, Khalti, Fonepay, cards) start from Rs. 15,000+ (excluding bank/provider fees), and full-stack Next.js/React/Node.js custom web apps start from Rs. 55,000+.",
   },
   {
     q: "Do you work with international clients as well as local Nepali businesses?",
-    a: "Yes — we focus strongly on Banke, Bardiya, and Surkhet, serve businesses across all of Nepal in NPR, and build websites for international clients quoted in USD.",
+    a: "Yes. We mainly work in Banke, Bardiya and Surkhet. We also make websites for businesses in other parts of Nepal and for clients outside Nepal.",
   },
   {
     q: "What happens after the 1st year for domain & hosting?",
-    a: "1st-year domain and hosting are included in every package. From Year 2 onward, standard annual domain & hosting renewal applies (typically Rs. 6,000–10,000/yr), with optional monthly care plans if you want ongoing updates.",
+    a: "Domain and hosting for the first year are included in every package. From the second year, standard yearly renewal applies (typically Rs. 6,000 to 10,000/yr), with optional monthly care plans if you want regular updates.",
   },
 ] as const;

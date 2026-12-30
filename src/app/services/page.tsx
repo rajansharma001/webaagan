@@ -6,7 +6,7 @@ import { ServicesPackagesClient } from "@/components/ServicesPackagesClient";
 export const metadata: Metadata = {
   title: "Services & Pricing (NPR / USD)",
   description:
-    "WebAagan web design packages in NPR (From Rs. 14,999, Rs. 29,999, Rs. 39,999) and competitive USD ($199, $349, $499) for international clients — with 1st-yr domain & hosting, SEO, Google Maps & custom Linktree.",
+    "WebAagan website prices in NPR (From Rs. 14,999, Rs. 29,999, Rs. 39,999) and USD ($199, $349, $499) for international clients. Includes first year domain and hosting, Google Maps, SEO, and custom link page.",
   alternates: {
     canonical: "/services",
   },
@@ -44,7 +44,7 @@ export default function ServicesPage() {
                 Services &amp; <em>Pricing.</em>
               </h1>
               <p className="page-lead">
-                Transparent packages in NPR for Nepal and competitive USD for international clients.
+                Clear website prices in NPR for Nepal and USD for clients outside Nepal.
               </p>
             </div>
           </div>

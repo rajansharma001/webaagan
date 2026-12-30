@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "WebAagan — Websites for Business",
+    name: "WebAagan | Websites for Business in Nepal",
     short_name: "WebAagan",
     description:
-      "Fast, 90+ PageSpeed mobile-first websites for businesses across Banke, Bardiya, Surkhet, all of Nepal, and international clients.",
+      "Fast, easy to use websites for businesses across Banke, Bardiya, Surkhet, all of Nepal, and international clients.",
     start_url: "/",
     display: "standalone",
     background_color: "#FAF6EE",

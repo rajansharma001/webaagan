@@ -38,11 +38,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://webaagan.com"),
   title: {
-    default: "WebAagan — Websites for Business | Banke, Bardiya, Surkhet, Nepal & Global",
-    template: "%s — WebAagan",
+    default: "WebAagan | Websites for Business in Nepal",
+    template: "%s | WebAagan",
   },
   description:
-    "WebAagan builds fast mobile-first websites starting from Rs. 14,999 ($199 USD) — including 1st-year domain & hosting, Google Search Console, SEO, Google Maps & custom Linktree. Based in Kohalpur serving Banke, Bardiya, Surkhet, all Nepal & international clients.",
+    "WebAagan makes fast websites for businesses starting from Rs. 14,999 ($199 USD). Includes domain and hosting for first year, Google Maps, SEO, WhatsApp contact, and a link page for social media. Based in Kohalpur, serving Banke, Bardiya, Surkhet, all of Nepal, and international clients.",
   keywords: [
     "WebAagan",
     "website design Kohalpur",
@@ -74,9 +74,9 @@ export const metadata: Metadata = {
     apple: "/assets/favicon.png?v=2",
   },
   openGraph: {
-    title: "WebAagan — Websites for Business (From Rs. 14,999 / $199)",
+    title: "WebAagan | Websites for Business in Nepal",
     description:
-      "Fast mobile-first websites with Domain, Hosting, Google Maps, SEO & WhatsApp — crafted in Kohalpur for Banke, Bardiya, Surkhet, all Nepal & international clients.",
+      "Fast websites with domain, hosting, Google Maps, SEO, and WhatsApp contact. Based in Kohalpur, serving Banke, Bardiya, Surkhet, all of Nepal, and international clients.",
     url: "https://webaagan.com",
     type: "website",
     locale: "en_US",
@@ -86,15 +86,15 @@ export const metadata: Metadata = {
         url: "/assets/og-share.jpg",
         width: 1200,
         height: 630,
-        alt: "WebAagan — Websites for Business in Nepal & Worldwide",
+        alt: "WebAagan | Websites for Business in Nepal",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "WebAagan — Websites for Business",
+    title: "WebAagan | Websites for Business in Nepal",
     description:
-      "Mobile-first websites starting from Rs. 14,999 ($199) with Domain, Hosting, SEO, Google Maps & WhatsApp.",
+      "Fast websites starting from Rs. 14,999 ($199) with domain, hosting, Google Maps, SEO, and WhatsApp contact.",
     images: ["/assets/og-share.jpg"],
   },
 };
@@ -149,7 +149,7 @@ export default function RootLayout({
         url: "https://webaagan.com",
         name: BRAND.name,
         description:
-          "Fast mobile-first business websites, online stores, and custom web apps crafted in Nepal for local and global businesses.",
+          "Fast, easy to use business websites, online shops, and custom web apps built in Nepal for local and global businesses.",
         inLanguage: ["en", "ne"],
         publisher: {
           "@id": "https://webaagan.com/#organization",

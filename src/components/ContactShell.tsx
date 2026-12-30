@@ -96,7 +96,7 @@ export function ContactShell({
           <h2>
             {headingMain} <em>{headingItalic}</em>
           </h2>
-          <p className="navy-sub">Talk in English or Nepali. Clear pricing with zero hidden fees.</p>
+          <p className="navy-sub">Talk in English or Nepali. Price is clear before we start.</p>
         </div>
 
         <div className="navy-details">
@@ -174,7 +174,7 @@ export function ContactShell({
       <form className="quote-panel" id="contact-form" onSubmit={handleSubmit} noValidate>
         <div className="qp-head">
           <h3>Request a Free Quote</h3>
-          <p>Replies within 24 hours &mdash; zero obligation.</p>
+          <p>We reply within 24 hours. Asking is free.</p>
         </div>
 
         <span className="qp-step">1. Select what you need</span>

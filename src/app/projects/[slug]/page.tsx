@@ -22,7 +22,7 @@ export async function generateMetadata({
       canonical: `/projects/${proj.slug}`,
     },
     openGraph: {
-      title: `${proj.title} — WebAagan`,
+      title: `${proj.title} | WebAagan`,
       description: proj.summary,
       url: `https://webaagan.com/projects/${proj.slug}`,
       images: [{ url: proj.image, width: 960, height: 600, alt: proj.title }],

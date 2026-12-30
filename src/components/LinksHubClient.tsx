@@ -81,8 +81,8 @@ export function LinksHubClient() {
     try {
       if (navigator.share) {
         await navigator.share({
-          title: "WebAagan — Official Links",
-          text: "WebAagan — Websites for Business (Nepal & Global)",
+          title: "WebAagan | Official Links",
+          text: "WebAagan | Websites for Business in Nepal",
           url: shareUrl,
         });
         return;
